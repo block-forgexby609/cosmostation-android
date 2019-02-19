@@ -1,10 +1,12 @@
 package wannabit.io.cosmostaion.activities;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentPagerAdapter;
+import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
@@ -32,7 +34,7 @@ import wannabit.io.cosmostaion.widget.StopViewPager;
 public class PasswordSetActivity extends BaseActivity implements KeyboardListener, TaskListener {
 
     private LinearLayout                mLayerContents;
-    private TextView                    mPassowrdMsg;
+    private TextView                    mPassowrdTitle, mPassowrdMsg1, mPassowrdMsg2;
     private ImageView[]                 mIvCircle = new ImageView[5];
 
     private StopViewPager               mViewPager;
@@ -47,7 +49,9 @@ public class PasswordSetActivity extends BaseActivity implements KeyboardListene
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_password_set);
         mLayerContents  = findViewById(R.id.layer_contents);
-        mPassowrdMsg    = findViewById(R.id.tv_password_msg);
+        mPassowrdTitle  = findViewById(R.id.tv_password_title);
+        mPassowrdMsg1   = findViewById(R.id.tv_password_msg1);
+        mPassowrdMsg2   = findViewById(R.id.tv_password_msg2);
         mViewPager      = findViewById(R.id.pager_keyboard);
 
         for(int i = 0; i < mIvCircle.length; i++) {
@@ -62,7 +66,7 @@ public class PasswordSetActivity extends BaseActivity implements KeyboardListene
     }
 
     private void onInitView() {
-        mPassowrdMsg.setText(getString(R.string.str_init_password));
+//        mPassowrdMsg.setText(getString(R.string.str_init_password));
         mIsConfirmSequence = false;
         mUserInput = "";
         mConfirmInput = "";
@@ -107,6 +111,7 @@ public class PasswordSetActivity extends BaseActivity implements KeyboardListene
 
     private void onFinishInput() {
         if(mIsConfirmSequence) {
+            mPassowrdMsg1.setVisibility(View.INVISIBLE);
             if(mConfirmInput.equals(mUserInput)) {
                 onShowWaitDialog();
                 new InitPasswordTask(getBaseApplication(), this).execute(mConfirmInput);
@@ -117,7 +122,8 @@ public class PasswordSetActivity extends BaseActivity implements KeyboardListene
             }
 
         } else {
-            mPassowrdMsg.setText(getString(R.string.str_init_again));
+//            mPassowrdMsg.setText(getString(R.string.str_init_again));
+            mPassowrdMsg1.setVisibility(View.VISIBLE);
             if(mAdapter != null && mAdapter.getFragments() != null) {
                 for (KeyboardFragment frag: mAdapter.getFragments()) {
                     if(frag != null)
@@ -198,7 +204,11 @@ public class PasswordSetActivity extends BaseActivity implements KeyboardListene
     }
 
     public void onNextPage() {
-        onStartMainActivity();
+//        onStartMainActivity();
+        Intent result = new Intent();
+        setResult(Activity.RESULT_OK, result);
+        finish();
+        overridePendingTransition(R.anim.fade_in, R.anim.slide_out_bottom);
     }
 
 
