@@ -26,6 +26,7 @@ import wannabit.io.cosmostaion.utils.WLog;
 public class SendActivity extends BaseActivity {
 
     private Toolbar                 mToolbar;
+    private TextView                mTitle;
     private ImageView               mIvStep;
     private TextView                mTvStep;
     private ViewPager               mViewPager;
@@ -41,11 +42,13 @@ public class SendActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_send);
+        setContentView(R.layout.activity_step);
         mToolbar            = findViewById(R.id.tool_bar);
+        mTitle              = findViewById(R.id.toolbar_title);
         mIvStep             = findViewById(R.id.send_step);
         mTvStep             = findViewById(R.id.send_step_msg);
         mViewPager          = findViewById(R.id.view_pager);
+        mTitle.setText(getString(R.string.str_send_c));
 
         mAccount = getBaseDao().onSelectAccount(getBaseDao().getLastUser());
 
@@ -59,7 +62,6 @@ public class SendActivity extends BaseActivity {
 
             @Override
             public void onPageSelected(int i) {
-                WLog.w(" i " + i);
                 if(i == 0) {
                     mIvStep.setImageDrawable(getDrawable(R.drawable.step_1_img));
                     mTvStep.setText(getString(R.string.str_send_step_0));
@@ -83,6 +85,7 @@ public class SendActivity extends BaseActivity {
             @Override
             public void onPageScrollStateChanged(int i) { }
         });
+        mViewPager.setCurrentItem(0);
     }
 
     @Override
