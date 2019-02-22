@@ -102,7 +102,7 @@ public class DelegateActivity extends BaseActivity {
     }
 
     public void onNextStep() {
-        if(mViewPager.getCurrentItem() < 4) {
+        if(mViewPager.getCurrentItem() < mViewPager.getChildCount()) {
             onHideKeyboard();
             mViewPager.setCurrentItem(mViewPager.getCurrentItem() + 1, true);
         }

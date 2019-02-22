@@ -24,10 +24,6 @@ public class DelegateStep0Fragment extends BaseFragment implements View.OnClickL
     private EditText mAmountInput;
     private TextView mAvailableAmount;
 
-
-    private String mToDelegateAmount;
-
-
     public static DelegateStep0Fragment newInstance(Bundle bundle) {
         DelegateStep0Fragment fragment = new DelegateStep0Fragment();
         fragment.setArguments(bundle);
