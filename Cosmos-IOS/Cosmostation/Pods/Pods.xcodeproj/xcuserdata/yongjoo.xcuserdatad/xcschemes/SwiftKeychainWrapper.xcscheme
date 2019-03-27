@@ -14,7 +14,7 @@
             buildForArchiving = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "362BDF3A599EC2CCB69143C9D0A9ECD7"
+               BlueprintIdentifier = "4E7EF2FBC3D8D16B22B81C1548EF255C"
                BlueprintName = "SwiftKeychainWrapper"
                ReferencedContainer = "container:Pods.xcodeproj"
                BuildableName = "SwiftKeychainWrapper.framework">
