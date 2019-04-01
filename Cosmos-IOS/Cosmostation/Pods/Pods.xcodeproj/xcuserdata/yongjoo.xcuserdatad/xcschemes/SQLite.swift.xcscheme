@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "D3AEB655B32002C2D3D6285A160D6BE8"
+               BlueprintIdentifier = "77B1BA6FEF44073CF0895E8C03A644A7"
                BuildableName = "SQLite.framework"
                BlueprintName = "SQLite.swift"
                ReferencedContainer = "container:Pods.xcodeproj">
@@ -45,7 +45,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "D3AEB655B32002C2D3D6285A160D6BE8"
+            BlueprintIdentifier = "77B1BA6FEF44073CF0895E8C03A644A7"
             BuildableName = "SQLite.framework"
             BlueprintName = "SQLite.swift"
             ReferencedContainer = "container:Pods.xcodeproj">
