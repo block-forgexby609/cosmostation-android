@@ -19,7 +19,7 @@ public struct PostTx: Codable {
         self.tx = tx
     }
     enum CodingKeys: String, CodingKey {
-        case returns = "return"
+        case returns = "mode"
         case tx = "tx"
     }
 }
