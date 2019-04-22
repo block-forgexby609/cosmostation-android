@@ -6,7 +6,7 @@ import wannabit.io.cosmostaion.model.StdTx;
 
 public class ReqBroadCast {
 
-    @SerializedName("return")
+    @SerializedName("mode")
     public String returns;
 
     @SerializedName("tx")
