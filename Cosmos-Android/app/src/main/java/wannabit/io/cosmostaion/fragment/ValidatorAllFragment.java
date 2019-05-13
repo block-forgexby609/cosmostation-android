@@ -46,7 +46,7 @@ public class ValidatorAllFragment extends BaseFragment {
     private AllValidatorAdapter     mAllValidatorAdapter;
 
     private ArrayList<Validator>        mMyValidators = new ArrayList<>();
-    private ArrayList<Validator>        mAllValidators = new ArrayList<>();
+    private ArrayList<Validator>        mTopValidators = new ArrayList<>();
 
     public static ValidatorAllFragment newInstance(Bundle bundle) {
         ValidatorAllFragment fragment = new ValidatorAllFragment();
@@ -86,7 +86,7 @@ public class ValidatorAllFragment extends BaseFragment {
     @Override
     public void onRefreshTab() {
         if(!isAdded()) return;
-        mAllValidators  = getMainActivity().mAllValidators;
+        mTopValidators  = getMainActivity().mTopValidators;
         mMyValidators   = getMainActivity().mMyValidators;
         onSortValidator();
 
@@ -111,7 +111,7 @@ public class ValidatorAllFragment extends BaseFragment {
 
         @Override
         public void onBindViewHolder(@NonNull final AllValidatorHolder holder, final int position) {
-            final Validator validator  = mAllValidators.get(position);
+            final Validator validator  = mTopValidators.get(position);
             holder.itemTvMoniker.setText(validator.description.moniker);
             holder.itemTvVotingPower.setText(WDp.getDpAmount(getContext(), new BigDecimal(validator.tokens), 6, BaseChain.getChain(getMainActivity().mAccount.baseChain)));
             holder.itemTvCommission.setText(WDp.getCommissionRate(validator.commission.rate));
@@ -156,7 +156,7 @@ public class ValidatorAllFragment extends BaseFragment {
 
         @Override
         public int getItemCount() {
-            return mAllValidators.size();
+            return mTopValidators.size();
         }
 
         public class AllValidatorHolder extends RecyclerView.ViewHolder {
@@ -184,11 +184,11 @@ public class ValidatorAllFragment extends BaseFragment {
 
     public void onSortValidator() {
         if(getBaseDao().getValSorting() == 2){
-            onSortingByCommission(mAllValidators);
+            onSortingByCommission(mTopValidators);
         } else if (getBaseDao().getValSorting() == 0){
-            onSortByName(mAllValidators);
+            onSortByName(mTopValidators);
         } else {
-            onSortingByAmount(mAllValidators);
+            onSortingByAmount(mTopValidators);
         }
     }
 
