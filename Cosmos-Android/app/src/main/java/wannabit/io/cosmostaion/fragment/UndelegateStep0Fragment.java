@@ -143,7 +143,7 @@ public class UndelegateStep0Fragment extends BaseFragment implements View.OnClic
             getSActivity().onBeforeStep();
 
         } else if (v.equals(mNextBtn)) {
-            if(isValidateDelegateAmount()) {
+            if(isValidateUnDelegateAmount()) {
                 getSActivity().onNextStep();
             } else {
                 Toast.makeText(getContext(), R.string.error_invalid_amounts, Toast.LENGTH_SHORT).show();
@@ -192,7 +192,7 @@ public class UndelegateStep0Fragment extends BaseFragment implements View.OnClic
         }
     }
 
-    private boolean isValidateDelegateAmount() {
+    private boolean isValidateUnDelegateAmount() {
         try {
             BigDecimal atomTemp = new BigDecimal(mAmountInput.getText().toString().trim());
             if(atomTemp.compareTo(BigDecimal.ZERO) <= 0) return false;
