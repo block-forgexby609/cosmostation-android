@@ -68,22 +68,18 @@ public class SimpleSendTask extends CommonTask {
     @Override
     protected TaskResult doInBackground(String... strings) {
         try {
-            WLog.w("SimpleSendTask 00");
             Password checkPw = mApp.getBaseDao().onSelectPassword();
             if(!CryptoHelper.verifyData(strings[0], checkPw.resource, mApp.getString(R.string.key_password))) {
                 mResult.isSuccess = false;
                 mResult.errorCode = BaseConstant.ERROR_CODE_INVALID_PASSWORD;
-                WLog.w("SimpleSendTask 99");
                 return mResult;
             }
-            WLog.w("SimpleSendTask 11");
 
             Response<ResLcdAccountInfo> accountResponse = ApiClient.getWannabitChain(mApp, BaseChain.getChain(mAccount.baseChain)).getAccountInfo(mAccount.address).execute();
             if(!accountResponse.isSuccessful()) {
                 mResult.errorCode = BaseConstant.ERROR_CODE_BROADCAST;
                 return mResult;
             }
-            WLog.w("accountResponse.body() " + accountResponse.body().type);
             mApp.getBaseDao().onUpdateAccount(WUtil.getAccountFromLcd(mAccount.id, accountResponse.body()));
             mApp.getBaseDao().onUpdateBalances(mAccount.id, WUtil.getBalancesFromLcd(mAccount.id, accountResponse.body()));
             mAccount = mApp.getBaseDao().onSelectAccount(""+mAccount.id);

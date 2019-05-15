@@ -120,7 +120,7 @@ public class SendStep0Fragment extends BaseFragment implements View.OnClickListe
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
         if(result != null) {
             if(result.getContents() != null) {
-                mAddressInput.setText(result.getContents());
+                mAddressInput.setText(result.getContents().trim());
                 mAddressInput.setSelection(mAddressInput.getText().length());
             }
         } else {
