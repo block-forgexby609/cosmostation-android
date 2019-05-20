@@ -72,15 +72,15 @@ class AllValidatorViewController: BaseViewController, UITableViewDelegate, UITab
     
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.mainTabVC.mAllValidators.count
+        return self.mainTabVC.mTopValidators.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell:AllValidatorCell? = tableView.dequeueReusableCell(withIdentifier:"AllValidatorCell") as? AllValidatorCell
-        guard self.mainTabVC.mAllValidators.count > 0 else {
+        guard self.mainTabVC.mTopValidators.count > 0 else {
             return cell!
         }
-        if let validator = self.mainTabVC.mAllValidators[indexPath.row] as? Validator {
+        if let validator = self.mainTabVC.mTopValidators[indexPath.row] as? Validator {
             self.onSetValidatorItem(cell!, validator, indexPath)
         }
         return cell!
@@ -91,7 +91,7 @@ class AllValidatorViewController: BaseViewController, UITableViewDelegate, UITab
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if let validator = self.mainTabVC.mAllValidators[indexPath.row] as? Validator {
+        if let validator = self.mainTabVC.mTopValidators[indexPath.row] as? Validator {
 //            print("seelct ", validator.description.moniker)
             let validatorDetailVC = UIStoryboard(name: "MainStoryboard", bundle: nil).instantiateViewController(withIdentifier: "VaidatorDetailViewController") as! VaidatorDetailViewController
             validatorDetailVC.mValidator = validator
@@ -157,7 +157,7 @@ class AllValidatorViewController: BaseViewController, UITableViewDelegate, UITab
     
     
     func sortByName() {
-        mainTabVC.mAllValidators.sort{
+        mainTabVC.mTopValidators.sort{
             if ($0.description.moniker == "Cosmostation") {
                 return true
             }
@@ -175,7 +175,7 @@ class AllValidatorViewController: BaseViewController, UITableViewDelegate, UITab
     }
     
     func sortByPower() {
-        mainTabVC.mAllValidators.sort{
+        mainTabVC.mTopValidators.sort{
             if ($0.description.moniker == "Cosmostation") {
                 return true
             }
@@ -193,7 +193,7 @@ class AllValidatorViewController: BaseViewController, UITableViewDelegate, UITab
     }
     
     func sortByCommission() {
-        mainTabVC.mAllValidators.sort{
+        mainTabVC.mTopValidators.sort{
             if ($0.description.moniker == "Cosmostation") {
                 return true
             }
