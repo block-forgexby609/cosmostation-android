@@ -1,5 +1,6 @@
 package wannabit.io.cosmostaion.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.annotations.SerializedName;
@@ -30,6 +31,7 @@ public class StdSignMsg {
     @SerializedName("memo")
     public String memo;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public byte[] getToSignByte() {
         Gson Presenter = new GsonBuilder().disableHtmlEscaping().create();
         return Presenter.toJson(this).getBytes(Charset.forName("UTF-8"));
