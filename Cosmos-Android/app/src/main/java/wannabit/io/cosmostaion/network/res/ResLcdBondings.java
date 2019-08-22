@@ -2,22 +2,14 @@ package wannabit.io.cosmostaion.network.res;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.ArrayList;
+
 public class ResLcdBondings {
 
-    @SerializedName("delegator_addr")
-    public String delegator_addr;
+    @SerializedName("height")
+    public String height;
 
-    @SerializedName("validator_addr")
-    public String validator_addr;
+    @SerializedName("result")
+    public ArrayList<ResLcdBonding> result;
 
-    @SerializedName("shares")
-    public String shares;
-
-
-    //13k
-    @SerializedName("delegator_address")
-    public String delegator_address;
-
-    @SerializedName("validator_address")
-    public String validator_address;
 }
