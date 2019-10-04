@@ -17,13 +17,10 @@ class WalletCosmosCell: UITableViewCell {
     @IBOutlet weak var unbondingAmount: UILabel!
     @IBOutlet weak var rewardAmount: UILabel!
     
-    
     override func awakeFromNib() {
         super.awakeFromNib()
         self.selectionStyle = .none
     }
-    
-    
     
     var actionDelegate: (() -> Void)? = nil
     var actionVote: (() -> Void)? = nil
