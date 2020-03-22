@@ -129,7 +129,6 @@ public class CreateCdpStep2Fragment extends BaseFragment implements View.OnClick
         if (getSActivity().mBaseChain.equals(BaseChain.KAVA_MAIN) || getSActivity().mBaseChain.equals(BaseChain.KAVA_TEST)) {
             mAvailable  = getSActivity().mAccount.getKavaBalance();
             onUpdateFeeLayer();
-
         }
     }
 

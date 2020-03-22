@@ -192,7 +192,7 @@
                             android:layout_marginLeft="@dimen/space_4"
                             android:layout_alignBaseline="@+id/risk_rate"
                             style="@style/font_ss_12_gray1"
-                            android:text="(hello)"/>
+                            android:text=""/>
                         <TextView
                             android:id="@+id/risk_rate"
                             android:layout_width="wrap_content"
@@ -246,6 +246,22 @@
                             android:gravity="right"
                             android:text="-"/>
                     </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_10"
+                        android:text="@string/str_memo"
+                        style="@style/font_ss_12_gray1"/>
+                    <TextView
+                        android:id="@+id/memo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:lines="2"
+                        android:ellipsize="end"
+                        android:text="java.util.concurrent.ExecutionException: com.android.builder.internal.aapt.v2.Aapt2Exception: Android resource compilation failed"
+                        style="@style/font_ss_11_white"/>
 
 
                 </LinearLayout>
