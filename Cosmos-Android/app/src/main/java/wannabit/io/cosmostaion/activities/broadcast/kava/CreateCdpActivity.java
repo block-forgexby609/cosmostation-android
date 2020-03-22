@@ -59,8 +59,6 @@ public class CreateCdpActivity extends BaseActivity implements TaskListener {
     public ResCdpParam.Result          mCdpParam;
     public ResKavaMarketPrice.Result   mKavaTokenPrice;
 
-
-
     public BigDecimal                   toCollateralAmount = BigDecimal.ZERO;
     public BigDecimal                   toPrincipalAmount = BigDecimal.ZERO;
     public BigDecimal                   mLiquidationPrice = BigDecimal.ZERO;

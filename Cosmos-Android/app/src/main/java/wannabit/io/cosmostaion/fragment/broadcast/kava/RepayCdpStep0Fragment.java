@@ -56,7 +56,6 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
 
     private BigDecimal      mCurrentPrice;
     private String          mCollateralDenom, mPrincipalDenom;
-//    private BigDecimal      mCurrentPrincipalAmount, mCurrentTotalDebetAmount, mCurrentCollateralAmount, mMaxPaymentableAmount;
     private BigDecimal      mCurrentTotalDebetAmount, mCurrentCollateralAmount, mMaxPaymentableAmount;
     private BigDecimal      mBeforeLiquidationPrice, mBeforeRiskRate, mAfterLiquidationPrice, mAfterRiskRate, mRemainLoanAmount, mToPaymentAmount;
     private String          mPrincipalChecker, mPrincipalSetter;
@@ -122,14 +121,12 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
         mCollateralDenom = getCParam().denom;
         mPrincipalDenom = getCParam().debt_limit.get(0).denom;
         setDpDecimals(WUtil.getKavaCoinDecimal(mPrincipalDenom));
-
         mCurrentPrice = new BigDecimal(getPrice().price);
 
         mCurrentTotalDebetAmount = getOwenCdp().getPrincipalAmount().add(getOwenCdp().getAccumulatedFees());
         BigDecimal hiddenFeeValue = WDp.getCdpHiddenFee(getContext(), mCurrentTotalDebetAmount, getCParam(), getOwenCdp().cdp);
         WLog.w("hiddenFeeValue " + hiddenFeeValue);
         mCurrentTotalDebetAmount = mCurrentTotalDebetAmount.add(hiddenFeeValue);
-
 
         mCurrentCollateralAmount = getOwenCdp().getCollateralAmount();
 
@@ -141,7 +138,7 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
         WDp.showCoinDp(getContext(), mPrincipalDenom, mMaxPaymentableAmount.toPlainString(), mPrincipalDenomTx, mPrincipalMaxTx, getSActivity().mBaseChain);
 
         mPrincipalSymbol.setText(mPrincipalDenom.toUpperCase());
-        mPrincipalDenomTx.setText(mPrincipalDenom.toUpperCase());
+//        mPrincipalDenomTx.setText(mPrincipalDenom.toUpperCase());
         try {
             Picasso.get().load(KAVA_COIN_IMG_URL + mPrincipalDenom + ".png").fit().into(mPrincipalImg);
         } catch (Exception e) { }
@@ -152,7 +149,6 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
         WLog.w("mBeforeLiquidationPrice " + mBeforeLiquidationPrice);
         mBeforeRiskRate = new BigDecimal(100).subtract((mCurrentPrice.subtract(mBeforeLiquidationPrice)).movePointRight(2).divide(mCurrentPrice, 2, RoundingMode.DOWN));
         WLog.w("mBeforeRiskRate " + mBeforeRiskRate);
-
         WDp.DpRiskRate(getContext(), mBeforeRiskRate, mBeforeRisk, null);
         mBeforePrincipalAmount.setText(WDp.getDpAmount2(getContext(), mCurrentTotalDebetAmount, WUtil.getKavaCoinDecimal(mPrincipalDenom), WUtil.getKavaCoinDecimal(mPrincipalDenom)));
 
@@ -226,6 +222,7 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
             } catch (Exception e) {
                 mAfterRisk.setVisibility(View.GONE);
                 mAfterPrincipalAmount.setVisibility(View.GONE);
+                return false;
             }
             WLog.w("mToPaymentAmount " + mToPaymentAmount);
             if (mToPaymentAmount.compareTo(BigDecimal.ZERO) <= 0 || mToPaymentAmount.compareTo(mCurrentTotalDebetAmount) > 0) {
@@ -377,7 +374,6 @@ public class RepayCdpStep0Fragment extends BaseFragment implements View.OnClickL
     private ResCdpOwnerStatus.Result getOwenCdp() {
         return getSActivity().mMyOwenCdp;
     }
-
 
     private ResKavaMarketPrice.Result getPrice() {
         return getSActivity().mTokenPrice;
