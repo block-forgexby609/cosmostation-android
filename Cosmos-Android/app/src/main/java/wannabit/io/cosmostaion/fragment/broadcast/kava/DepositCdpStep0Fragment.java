@@ -14,7 +14,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -116,7 +115,6 @@ public class DepositCdpStep0Fragment extends BaseFragment implements View.OnClic
     }
 
     private void onUpdateInitInfo() {
-
         mCollateralDenom = getCParam().denom;
         mPrincipalDenom = getCParam().debt_limit.get(0).denom;
         setDpDecimals(WUtil.getKavaCoinDecimal(mCollateralDenom));
@@ -131,8 +129,6 @@ public class DepositCdpStep0Fragment extends BaseFragment implements View.OnClic
         mCurrentTotalDebetAmount = mCurrentTotalDebetAmount.add(hiddenFeeValue);
 
         mCurrentCollateralAmount = getOwenCdp().getCollateralAmount();
-
-
         mCollateralSymbol.setText(mCollateralDenom.toUpperCase());
         try {
             Picasso.get().load(KAVA_COIN_IMG_URL + mCollateralDenom + ".png").fit().into(mCollateralImg);
@@ -251,7 +247,6 @@ public class DepositCdpStep0Fragment extends BaseFragment implements View.OnClic
             mBtnNext.setTypeface(null, Typeface.NORMAL);
             return false;
         }
-
     }
 
 
@@ -341,7 +336,6 @@ public class DepositCdpStep0Fragment extends BaseFragment implements View.OnClic
         }
     }
 
-
     private DepositCdpActivity getSActivity() {
         return (DepositCdpActivity)getBaseActivity();
     }
@@ -358,15 +352,13 @@ public class DepositCdpStep0Fragment extends BaseFragment implements View.OnClic
         return getSActivity().mTokenPrice;
     }
 
-
-
-    private void setDpDecimals(int pDeciaml) {
+    private void setDpDecimals(int deciaml) {
         mCollateralDecimalChecker = "0.";
         mCollateralDecimalSetter = "0.";
-        for (int i = 0; i < pDeciaml; i ++) {
+        for (int i = 0; i < deciaml; i ++) {
             mCollateralDecimalChecker = mCollateralDecimalChecker+"0";
         }
-        for (int i = 0; i < pDeciaml-1; i ++) {
+        for (int i = 0; i < deciaml-1; i ++) {
             mCollateralDecimalSetter = mCollateralDecimalSetter+"0";
         }
     }
