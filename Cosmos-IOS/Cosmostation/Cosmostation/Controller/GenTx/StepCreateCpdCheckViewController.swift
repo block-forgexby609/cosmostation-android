@@ -35,8 +35,6 @@ class StepCreateCpdCheckViewController: BaseViewController, PasswordViewDelegate
         pageHolderVC = self.parent as? StepGenTxViewController
     }
     
-    
-    
     @IBAction func onClickBack(_ sender: UIButton) {
         self.btnBack.isUserInteractionEnabled = false
         self.btnConfirm.isUserInteractionEnabled = false
@@ -74,7 +72,7 @@ class StepCreateCpdCheckViewController: BaseViewController, PasswordViewDelegate
         pDenomLabel.text = pDenom?.uppercased()
         pAmountLabel.attributedText = WUtils.displayAmount2(pAmount.stringValue, pAmountLabel.font!, pDpDecimal, pDpDecimal)
 
-        feeAmountLabel.attributedText = WUtils.displayAmount2(fAmount.stringValue, pAmountLabel.font!, 6, 6)
+        feeAmountLabel.attributedText = WUtils.displayAmount2(fAmount.stringValue, feeAmountLabel.font!, 6, 6)
 
         WUtils.showRiskRate(pageHolderVC.riskRate!, riskScoreLabel, _rateIamg: nil)
         
