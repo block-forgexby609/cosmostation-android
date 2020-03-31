@@ -47,10 +47,6 @@ class StepDepositCdpAmountViewController: BaseViewController, UITextFieldDelegat
     var beforeRiskRate: NSDecimalNumber = NSDecimalNumber.zero
     var afterRiskRate: NSDecimalNumber = NSDecimalNumber.zero
     
-    var cAmount: NSDecimalNumber = NSDecimalNumber.zero
-    var pAmount: NSDecimalNumber = NSDecimalNumber.zero
-    
-    
     var cMaxAmount: NSDecimalNumber = NSDecimalNumber.zero
     var toCAmount: NSDecimalNumber = NSDecimalNumber.zero
     var sumCAmount: NSDecimalNumber = NSDecimalNumber.zero
