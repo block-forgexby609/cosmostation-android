@@ -73,27 +73,25 @@ class StepWithdrawCdpCheckViewController: BaseViewController, PasswordViewDelega
         WUtils.showRiskRate(pageHolderVC.beforeRiskRate!, beforeRiskRate, _rateIamg: nil)
         WUtils.showRiskRate(pageHolderVC.afterRiskRate!, afterRiskRate, _rateIamg: nil)
         
-        adjuestedcAmount.attributedText = WUtils.displayAmount2(pageHolderVC.totalDepositAmount!.stringValue, cAmountLabel.font!, cDpDecimal, cDpDecimal)
+        adjuestedcAmount.attributedText = WUtils.displayAmount2(pageHolderVC.totalDepositAmount!.stringValue, adjuestedcAmount.font!, cDpDecimal, cDpDecimal)
         adjuestedcAmountDenom.text = cDenom?.uppercased()
         
         beforeLiquidationPriceTitle.text = String(format: NSLocalizedString("before_liquidation_price_format", comment: ""), cDenom!.uppercased())
         beforeLiquidationPrice.attributedText = WUtils.getDPRawDollor(pageHolderVC.beforeLiquidationPrice!.stringValue, 4, beforeLiquidationPrice.font)
         
         afterLiquidationPriceTitle.text = String(format: NSLocalizedString("after_liquidation_price_format", comment: ""), cDenom!.uppercased())
-        afterLiquidationPrice.attributedText = WUtils.getDPRawDollor(pageHolderVC.afterLiquidationPrice!.stringValue, 4, beforeLiquidationPrice.font)
+        afterLiquidationPrice.attributedText = WUtils.getDPRawDollor(pageHolderVC.afterLiquidationPrice!.stringValue, 4, afterLiquidationPrice.font)
         
         memo.text = pageHolderVC.mMemo
     }
     
     func passwordResponse(result: Int) {
-        print("passwordResponse")
         if (result == PASSWORD_RESUKT_OK) {
             self.onFetchAccountInfo(pageHolderVC.mAccount!)
         }
     }
     
     func onFetchAccountInfo(_ account: Account) {
-        print("onFetchAccountInfo")
         self.showWaittingAlert()
         var url: String?
         if (pageHolderVC.chainType! == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
