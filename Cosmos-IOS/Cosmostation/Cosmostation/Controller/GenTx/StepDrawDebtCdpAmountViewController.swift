@@ -118,6 +118,7 @@ class StepDrawDebtCdpAmountViewController: BaseViewController, UITextFieldDelega
     
     @IBAction func onClickPAmountClear(_ sender: UIButton) {
         pAmountInput.text = ""
+        AmountChangedP(pAmountInput)
     }
     
     @IBAction func onClickPMin(_ sender: UIButton) {
@@ -175,7 +176,6 @@ class StepDrawDebtCdpAmountViewController: BaseViewController, UITextFieldDelega
     
     @IBAction func onClickNext(_ sender: UIButton) {
         if (isValiadPAmount()) {
-
             let pCoin = Coin.init(pDenom, toPAmount.stringValue)
             var pCoins = Array<Coin>()
             pCoins.append(pCoin)
@@ -238,20 +238,22 @@ class StepDrawDebtCdpAmountViewController: BaseViewController, UITextFieldDelega
             btnNext.layer.borderWidth = 0.0
             if (afterRiskRate.doubleValue < 50) {
                 btnNext.backgroundColor = COLOR_CDP_SAFE
-                btnNext.setTitle(afterRiskRate.stringValue + " SAFE", for: .normal)
+//                btnNext.setTitle(afterRiskRate.stringValue + " SAFE", for: .normal)
+                btnNext.setTitle("SAFE", for: .normal)
                 
             } else if (afterRiskRate.doubleValue < 80) {
                 btnNext.backgroundColor = COLOR_CDP_STABLE
-                btnNext.setTitle(afterRiskRate.stringValue + " STABLE", for: .normal)
+//                btnNext.setTitle(afterRiskRate.stringValue + " STABLE", for: .normal)
+                btnNext.setTitle("STABLE", for: .normal)
                 
             } else {
                 btnNext.backgroundColor = COLOR_CDP_DANGER
-                btnNext.setTitle(afterRiskRate.stringValue + " DANGER", for: .normal)
+//                btnNext.setTitle(afterRiskRate.stringValue + " DANGER", for: .normal)
+                btnNext.setTitle("DANGER", for: .normal)
             }
             WUtils.showRiskRate2(afterRiskRate, afterSafeRate, afterSafeTxt)
             afterSafeRate.isHidden = false
             afterSafeTxt.isHidden = false
-            
         }
     }
     
@@ -261,168 +263,168 @@ class StepDrawDebtCdpAmountViewController: BaseViewController, UITextFieldDelega
     
     
     
-        var mFetchCnt = 0
-        func onFetchCdpData() {
-            self.mFetchCnt = 4
-            onFetchCdpParam()
-            onFetchKavaPrice(self.mMarketID)
-            onFetchOwenCdp(account!, self.cDenom)
-            onFetchCdpDeposit(account!, self.cDenom)
+    var mFetchCnt = 0
+    func onFetchCdpData() {
+        self.mFetchCnt = 4
+        onFetchCdpParam()
+        onFetchKavaPrice(self.mMarketID)
+        onFetchOwenCdp(account!, self.cDenom)
+        onFetchCdpDeposit(account!, self.cDenom)
+    }
+    
+    func onFetchFinished() {
+        self.mFetchCnt = self.mFetchCnt - 1
+        if (mFetchCnt <= 0) {
+            if (cParam == nil || mPrice == nil || mMyCdps == nil) {
+                print("ERROR");
+                return
+            }
+            pDenom = cParam!.getpDenom()
+            
+            cDpDecimal = WUtils.getKavaCoinDecimal(cDenom)
+            pDpDecimal = WUtils.getKavaCoinDecimal(pDenom)
+            
+            currentPrice = NSDecimalNumber.init(string: mPrice?.result.price)
+            
+            //calculate min debtable amount from current state.(if current debt under debt_floor.)
+            let currentPAmount = mMyCdps?.result.cdp.getRawPrincipalAmount()
+            let debtFloor = NSDecimalNumber.init(string: cdpParam!.result.debt_params[0].debt_floor)
+            
+            if (currentPAmount!.compare(debtFloor).rawValue > 0) {
+                pMinAmount = NSDecimalNumber.one
+            } else {
+                pMinAmount = debtFloor.subtracting(currentPAmount!)
+            }
+            
+            //calculate max debtable amount from current state.
+            pMaxAmount = mMyCdps!.result.getMoreLoanableAmount(cParam!)
+            print("pMinAmount ", pMinAmount)
+            print("pMaxAmount ", pMaxAmount)
+            
+            pAvailabeMinLabel.attributedText = WUtils.displayAmount2(pMinAmount.stringValue, pAvailabeMinLabel.font!, pDpDecimal, pDpDecimal)
+            pAvailabeMaxLabel.attributedText = WUtils.displayAmount2(pMaxAmount.stringValue, pAvailabeMaxLabel.font!, pDpDecimal, pDpDecimal)
+            
+            beforeLiquidationPrice = mMyCdps!.result.getLiquidationPrice(cDenom, pDenom, cParam!)
+            beforeRiskRate = NSDecimalNumber.init(string: "100").subtracting(currentPrice.subtracting(beforeLiquidationPrice).multiplying(byPowerOf10: 2).dividing(by: currentPrice, withBehavior: WUtils.handler2Down))
+            WUtils.showRiskRate2(beforeRiskRate, beforeSafeRate, beforeSafeTxt)
+            
+            print("currentPrice ", currentPrice)
+            print("beforeLiquidationPrice ", beforeLiquidationPrice)
+            print("beforeRiskRate ", beforeRiskRate)
+            
+            pDenomLabel.text = pDenom.uppercased()
+            pAvailableDenom.text = pDenom.uppercased()
+            Alamofire.request(KAVA_COIN_IMG_URL + pDenom + ".png", method: .get).responseImage { response  in
+                guard let image = response.result.value else { return }
+                self.pDenomImg.image = image
+            }
+            self.loadingImg.onStopAnimation()
+            self.loadingImg.isHidden = true
         }
-        
-        func onFetchFinished() {
-            self.mFetchCnt = self.mFetchCnt - 1
-            if (mFetchCnt <= 0) {
-                if (cParam == nil || mPrice == nil || mMyCdps == nil) {
-                    print("ERROR");
-                    return
+    }
+    
+    
+    func onFetchCdpParam() {
+        var url: String?
+        if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
+            url = ""
+        } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
+            url = KAVA_TEST_CDP_PARAM
+        }
+        let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
+        request.responseJSON { (response) in
+            switch response.result {
+            case .success(let res):
+                guard let responseData = res as? NSDictionary,
+                    let _ = responseData.object(forKey: "height") as? String else {
+                        self.onFetchFinished()
+                        return
                 }
-                pDenom = cParam!.getpDenom()
-
-                cDpDecimal = WUtils.getKavaCoinDecimal(cDenom)
-                pDpDecimal = WUtils.getKavaCoinDecimal(pDenom)
+                self.cdpParam = CdpParam.init(responseData)
+                self.cParam = self.cdpParam!.result.getcParam(self.cDenom)
                 
-                currentPrice = NSDecimalNumber.init(string: mPrice?.result.price)
-                
-                //calculate min debtable amount from current state.(if current debt under debt_floor.)
-                let currentPAmount = mMyCdps?.result.cdp.getRawPrincipalAmount()
-                let debtFloor = NSDecimalNumber.init(string: cdpParam!.result.debt_params[0].debt_floor)
-                
-                if (currentPAmount!.compare(debtFloor).rawValue > 0) {
-                    pMinAmount = NSDecimalNumber.one
-                } else {
-                    pMinAmount = debtFloor.subtracting(currentPAmount!)
+            case .failure(let error):
+                if (SHOW_LOG) { print("onFetchCdpParam ", error) }
+            }
+            self.onFetchFinished()
+        }
+    }
+    
+    func onFetchKavaPrice(_ market:String) {
+        var url: String?
+        if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
+            url = ""
+        } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
+            url = KAVA_TEST_TOKEN_PRICE + market
+        }
+        let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
+        request.responseJSON { (response) in
+            switch response.result {
+            case .success(let res):
+                guard let responseData = res as? NSDictionary,
+                    let _ = responseData.object(forKey: "height") as? String else {
+                        self.onFetchFinished()
+                        return
                 }
+                self.mPrice = KavaTokenPrice.init(responseData)
                 
-                //calculate max debtable amount from current state.
-                pMaxAmount = mMyCdps!.result.getMoreLoanableAmount(cParam!)
-                print("pMinAmount ", pMinAmount)
-                print("pMaxAmount ", pMaxAmount)
-                
-                pAvailabeMinLabel.attributedText = WUtils.displayAmount2(pMinAmount.stringValue, pAvailabeMinLabel.font!, pDpDecimal, pDpDecimal)
-                pAvailabeMaxLabel.attributedText = WUtils.displayAmount2(pMaxAmount.stringValue, pAvailabeMaxLabel.font!, pDpDecimal, pDpDecimal)
-                
-                beforeLiquidationPrice = mMyCdps!.result.getLiquidationPrice(cDenom, pDenom, cParam!)
-                beforeRiskRate = NSDecimalNumber.init(string: "100").subtracting(currentPrice.subtracting(beforeLiquidationPrice).multiplying(byPowerOf10: 2).dividing(by: currentPrice, withBehavior: WUtils.handler2Down))
-                WUtils.showRiskRate2(beforeRiskRate, beforeSafeRate, beforeSafeTxt)
-                
-                print("currentPrice ", currentPrice)
-                print("beforeLiquidationPrice ", beforeLiquidationPrice)
-                print("beforeRiskRate ", beforeRiskRate)
-                
-                pDenomLabel.text = pDenom.uppercased()
-                pAvailableDenom.text = pDenom.uppercased()
-                Alamofire.request(KAVA_COIN_IMG_URL + pDenom + ".png", method: .get).responseImage { response  in
-                    guard let image = response.result.value else { return }
-                    self.pDenomImg.image = image
+            case .failure(let error):
+                if (SHOW_LOG) { print("onFetchKavaPrice ", market , " ", error) }
+            }
+            self.onFetchFinished()
+        }
+    }
+    
+    func onFetchOwenCdp(_ account:Account, _ denom:String) {
+        var url: String?
+        if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
+            url = ""
+        } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
+            url = KAVA_TEST_CDP_OWEN + account.account_address + "/" + denom
+        }
+        let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
+        request.responseJSON { (response) in
+            switch response.result {
+            case .success(let res):
+                guard let responseData = res as? NSDictionary,
+                    let _ = responseData.object(forKey: "height") as? String,
+                    responseData.object(forKey: "result") != nil else {
+                        self.onFetchFinished()
+                        return
                 }
-                self.loadingImg.onStopAnimation()
-                self.loadingImg.isHidden = true
+                self.mMyCdps = CdpOwen.init(responseData)
+                
+            case .failure(let error):
+                if (SHOW_LOG) { print("onFetchOwenCdp ", error) }
             }
+            self.onFetchFinished()
         }
-        
-        
-        func onFetchCdpParam() {
-            var url: String?
-            if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
-                url = ""
-            } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
-                url = KAVA_TEST_CDP_PARAM
-            }
-            let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
-            request.responseJSON { (response) in
-                switch response.result {
-                    case .success(let res):
-                        guard let responseData = res as? NSDictionary,
-                            let _ = responseData.object(forKey: "height") as? String else {
-                                self.onFetchFinished()
-                                return
-                        }
-                        self.cdpParam = CdpParam.init(responseData)
-                        self.cParam = self.cdpParam!.result.getcParam(self.cDenom)
-
-                    case .failure(let error):
-                        if (SHOW_LOG) { print("onFetchCdpParam ", error) }
-                    }
-                self.onFetchFinished()
-            }
+    }
+    
+    func onFetchCdpDeposit(_ account:Account, _ denom:String) {
+        var url: String?
+        if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
+            url = ""
+        } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
+            url = KAVA_TEST_CDP_DEPOSIT + account.account_address + "/" + denom
         }
-        
-        func onFetchKavaPrice(_ market:String) {
-            var url: String?
-            if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
-                url = ""
-            } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
-                url = KAVA_TEST_TOKEN_PRICE + market
+        let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
+        request.responseJSON { (response) in
+            switch response.result {
+            case .success(let res):
+                guard let responseData = res as? NSDictionary,
+                    let _ = responseData.object(forKey: "height") as? String,
+                    responseData.object(forKey: "result") != nil else {
+                        self.onFetchFinished()
+                        return
+                }
+                self.mMyCdpDeposit = CdpDeposits.init(responseData)
+                
+            case .failure(let error):
+                if (SHOW_LOG) { print("onFetchCdpDeposit ", error) }
             }
-            let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
-            request.responseJSON { (response) in
-                switch response.result {
-                    case .success(let res):
-                        guard let responseData = res as? NSDictionary,
-                            let _ = responseData.object(forKey: "height") as? String else {
-                                self.onFetchFinished()
-                                return
-                        }
-                        self.mPrice = KavaTokenPrice.init(responseData)
-
-                    case .failure(let error):
-                        if (SHOW_LOG) { print("onFetchKavaPrice ", market , " ", error) }
-                    }
-                self.onFetchFinished()
-            }
+            self.onFetchFinished()
         }
-        
-        func onFetchOwenCdp(_ account:Account, _ denom:String) {
-            var url: String?
-            if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
-                url = ""
-            } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
-                url = KAVA_TEST_CDP_OWEN + account.account_address + "/" + denom
-            }
-            let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
-            request.responseJSON { (response) in
-                switch response.result {
-                    case .success(let res):
-                        guard let responseData = res as? NSDictionary,
-                            let _ = responseData.object(forKey: "height") as? String,
-                            responseData.object(forKey: "result") != nil else {
-                                self.onFetchFinished()
-                                return
-                        }
-                        self.mMyCdps = CdpOwen.init(responseData)
-                        
-                    case .failure(let error):
-                        if (SHOW_LOG) { print("onFetchOwenCdp ", error) }
-                    }
-                self.onFetchFinished()
-            }
-        }
-        
-        func onFetchCdpDeposit(_ account:Account, _ denom:String) {
-            var url: String?
-            if (chainType == ChainType.SUPPORT_CHAIN_KAVA_MAIN) {
-                url = ""
-            } else if (chainType == ChainType.SUPPORT_CHAIN_KAVA_TEST) {
-                url = KAVA_TEST_CDP_DEPOSIT + account.account_address + "/" + denom
-            }
-            let request = Alamofire.request(url!, method: .get, parameters: [:], encoding: URLEncoding.default, headers: [:]);
-            request.responseJSON { (response) in
-                switch response.result {
-                    case .success(let res):
-                        guard let responseData = res as? NSDictionary,
-                            let _ = responseData.object(forKey: "height") as? String,
-                            responseData.object(forKey: "result") != nil else {
-                                self.onFetchFinished()
-                                return
-                        }
-                        self.mMyCdpDeposit = CdpDeposits.init(responseData)
-                        
-                    case .failure(let error):
-                        if (SHOW_LOG) { print("onFetchCdpDeposit ", error) }
-                    }
-                self.onFetchFinished()
-            }
-        }
+    }
 
 }
