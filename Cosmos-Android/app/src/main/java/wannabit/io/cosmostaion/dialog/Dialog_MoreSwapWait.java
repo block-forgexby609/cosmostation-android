@@ -36,7 +36,7 @@ public class Dialog_MoreSwapWait extends DialogFragment {
         btn_negative.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                getTopActivity().onBackPressed();
+                getTopActivity().onFinishWithError();
                 getDialog().dismiss();
             }
         });
