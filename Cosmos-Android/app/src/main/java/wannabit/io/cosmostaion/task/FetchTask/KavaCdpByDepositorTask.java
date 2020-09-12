@@ -6,6 +6,7 @@ import wannabit.io.cosmostaion.base.BaseChain;
 import wannabit.io.cosmostaion.base.BaseConstant;
 import wannabit.io.cosmostaion.network.ApiClient;
 import wannabit.io.cosmostaion.network.res.ResCdpDepositStatus;
+import wannabit.io.cosmostaion.network.res.ResCdpParam;
 import wannabit.io.cosmostaion.task.CommonTask;
 import wannabit.io.cosmostaion.task.TaskListener;
 import wannabit.io.cosmostaion.task.TaskResult;
@@ -15,14 +16,15 @@ public class KavaCdpByDepositorTask extends CommonTask {
 
     private BaseChain mChain;
     private String mAddress;
-    private String mDenom;
 
-    public KavaCdpByDepositorTask(BaseApplication app, TaskListener listener, BaseChain chain, String address, String denom) {
+    private ResCdpParam.KavaCollateralParam mParam;
+
+    public KavaCdpByDepositorTask(BaseApplication app, TaskListener listener, BaseChain chain, String address, ResCdpParam.KavaCollateralParam param) {
         super(app, listener);
         this.mResult.taskType   = BaseConstant.TASK_FETCH_KAVA_CDP_DEPOSIT;
         this.mChain = chain;
         this.mAddress = address;
-        this.mDenom = denom;
+        this.mParam = param;
 
     }
 
@@ -30,7 +32,7 @@ public class KavaCdpByDepositorTask extends CommonTask {
     protected TaskResult doInBackground(String... strings) {
         try {
             if (mChain.equals(BaseChain.KAVA_MAIN)) {
-                Response<ResCdpDepositStatus> response = ApiClient.getKavaChain(mApp).getCdpDepositStatus(mAddress, mDenom).execute();
+                Response<ResCdpDepositStatus> response = ApiClient.getKavaChain(mApp).getCdpDepositStatus(mAddress, mParam.denom).execute();
                 if(response.isSuccessful() && response.body() != null && response.body().result != null) {
                     mResult.resultData = response.body();
                     mResult.isSuccess = true;
@@ -40,7 +42,7 @@ public class KavaCdpByDepositorTask extends CommonTask {
                 }
 
             } else if (mChain.equals(BaseChain.KAVA_TEST)) {
-                Response<ResCdpDepositStatus> response = ApiClient.getKavaTestChain(mApp).getCdpDepositStatus(mAddress, mDenom).execute();
+                Response<ResCdpDepositStatus> response = ApiClient.getKavaTestChain(mApp).getCdpDepositStatus(mAddress, mParam.type).execute();
                 if(response.isSuccessful() && response.body() != null && response.body().result != null) {
                     mResult.resultData = response.body();
                     mResult.isSuccess = true;
