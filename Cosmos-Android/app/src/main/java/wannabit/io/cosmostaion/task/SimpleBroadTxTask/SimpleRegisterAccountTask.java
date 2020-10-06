@@ -29,6 +29,7 @@ import wannabit.io.cosmostaion.utils.WUtil;
 import static wannabit.io.cosmostaion.base.BaseChain.IOV_MAIN;
 import static wannabit.io.cosmostaion.base.BaseChain.IOV_TEST;
 import static wannabit.io.cosmostaion.base.BaseConstant.ERROR_CODE_BROADCAST;
+import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GEN_TX_REGISTER_ACCOUNT;
 
 public class SimpleRegisterAccountTask extends CommonTask {
 
@@ -48,6 +49,7 @@ public class SimpleRegisterAccountTask extends CommonTask {
         this.mResources = resources;
         this.mMemo = memo;
         this.mFees = fee;
+        this.mResult.taskType = TASK_GEN_TX_REGISTER_ACCOUNT;
     }
 
     @Override
