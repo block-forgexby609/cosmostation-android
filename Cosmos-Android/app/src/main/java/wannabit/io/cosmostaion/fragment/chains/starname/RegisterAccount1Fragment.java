@@ -147,8 +147,8 @@ public class RegisterAccount1Fragment extends BaseFragment implements View.OnCli
             if (getItemViewType(position) == TYPE_RESOURCE) {
                 final StarNameResource resource = mResources.get(position);
                 final ResourceHolder holder = (ResourceHolder)viewHolder;
-                holder.itemChainImg.setImageDrawable(resource.getChainImg(getContext()));
-                holder.itemChainName.setText(resource.getChainName());
+                holder.itemChainImg.setImageDrawable(WUtil.getStarNameChainImg(getContext(), resource));
+                holder.itemChainName.setText(WUtil.getStarNameChainName(resource));
                 holder.itemAddress.setText(resource.resource);
                 holder.itemBtnQr.setOnClickListener(new View.OnClickListener() {
                     @Override
