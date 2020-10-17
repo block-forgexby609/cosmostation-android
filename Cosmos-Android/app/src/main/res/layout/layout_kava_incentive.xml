@@ -37,7 +37,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/tx_undelegate_auto_reward"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_16">
