@@ -82,11 +82,7 @@ public class ClaimIncentiveStep0Fragment extends BaseFragment implements View.On
         BigDecimal receivable = getSActivity().mAllIncentiveAmount.multiply(new BigDecimal(getSActivity().mSelectedMultiplier.factor)).setScale(0, RoundingMode.DOWN);
         WDp.showCoinDp(getContext(), TOKEN_KAVA, receivable.toPlainString(), mReceivableAmountDenom, mReceivableAmount, getSActivity().mBaseChain);
         getSActivity().mReceivableAmount = receivable;
-        mLockTime.setText(getSActivity().mSelectedMultiplier.months_lockup + " month");
-    }
-
-    private ClaimIncentiveActivity getSActivity() {
-        return (ClaimIncentiveActivity)getBaseActivity();
+        mLockTime.setText(getSActivity().mSelectedMultiplier.months_lockup + " Month");
     }
 
     @Override
@@ -126,5 +122,9 @@ public class ClaimIncentiveStep0Fragment extends BaseFragment implements View.On
         BtnOption1.setBackground(getResources().getDrawable(R.drawable.box_round_unselected));
         BtnOption2.setBackground(getResources().getDrawable(R.drawable.box_round_unselected));
         BtnOption3.setBackground(getResources().getDrawable(R.drawable.box_round_unselected));
+    }
+
+    private ClaimIncentiveActivity getSActivity() {
+        return (ClaimIncentiveActivity)getBaseActivity();
     }
 }

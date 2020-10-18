@@ -27,7 +27,7 @@ import wannabit.io.cosmostaion.utils.WKey;
 import wannabit.io.cosmostaion.utils.WLog;
 import wannabit.io.cosmostaion.utils.WUtil;
 
-import static wannabit.io.cosmostaion.base.BaseConstant.TASK_FETCH_KAVA_HARVEST_DEPOSIT;
+import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GEN_TX_KAVA_DEPOSIT_HARVEST;
 
 public class SimpleDepositHarvestTask extends CommonTask {
 
@@ -46,7 +46,7 @@ public class SimpleDepositHarvestTask extends CommonTask {
         this.mMemo = memo;
         this.mFees = fees;
         this.mdepositType = depositType;
-        this.mResult.taskType = TASK_FETCH_KAVA_HARVEST_DEPOSIT;
+        this.mResult.taskType = TASK_GEN_TX_KAVA_DEPOSIT_HARVEST;
     }
 
     @Override

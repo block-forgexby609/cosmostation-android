@@ -93,9 +93,7 @@ public class ClaimIncentiveStep1Fragment extends BaseFragment implements View.On
             } else {
                 Toast.makeText(getContext(), R.string.error_invalid_memo, Toast.LENGTH_SHORT).show();
             }
-
         }
-
     }
 
     private ClaimIncentiveActivity getSActivity() {
