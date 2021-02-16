@@ -59,7 +59,6 @@ public class SendGrpcTask extends CommonTask {
             mResult.isSuccess = false;
             mResult.errorCode = ERROR_CODE_INVALID_PASSWORD;
             return mResult;
-
         }
 
         try {
