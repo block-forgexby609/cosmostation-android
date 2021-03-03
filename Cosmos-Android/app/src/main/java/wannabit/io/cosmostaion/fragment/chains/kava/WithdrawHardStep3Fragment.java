@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 import wannabit.io.cosmostaion.R;
 import wannabit.io.cosmostaion.activities.chains.kava.WithdrawHardActivity;
 import wannabit.io.cosmostaion.base.BaseFragment;
-import wannabit.io.cosmostaion.dialog.Dialog_Hard_Withdarw_Warning;
+import wannabit.io.cosmostaion.dialog.Dialog_Hard_Liquidation_Warning;
 import wannabit.io.cosmostaion.utils.WDp;
 
 import static wannabit.io.cosmostaion.base.BaseConstant.TOKEN_KAVA;
@@ -70,7 +70,7 @@ public class WithdrawHardStep3Fragment extends BaseFragment implements View.OnCl
             getSActivity().onBeforeStep();
 
         } else if (v.equals(mConfirmBtn)) {
-            Dialog_Hard_Withdarw_Warning dialog = Dialog_Hard_Withdarw_Warning.newInstance(null);
+            Dialog_Hard_Liquidation_Warning dialog = Dialog_Hard_Liquidation_Warning.newInstance(null);
             dialog.setTargetFragment(WithdrawHardStep3Fragment.this, SELECT_HARD_WITHDRAW_CHECK);
             getFragmentManager().beginTransaction().add(dialog, "dialog").commitNowAllowingStateLoss();
 
