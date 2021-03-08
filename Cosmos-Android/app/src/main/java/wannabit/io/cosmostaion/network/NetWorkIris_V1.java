@@ -29,7 +29,7 @@ import wannabit.io.cosmostaion.network.res.ResValidatorInfo_V1;
 import wannabit.io.cosmostaion.network.res.ResValidators_V1;
 import wannabit.io.cosmostaion.network.res.ResWithdrawAddress_V1;
 
-public interface NetWorkIris_V1 {
+public interface NetworkIris_V1 {
 
     @GET("txs/{hash}")
     Call<ResTxInfo> getSearchTx(@Path("hash") String hash);
