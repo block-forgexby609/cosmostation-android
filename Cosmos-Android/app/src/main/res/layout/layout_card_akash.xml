@@ -26,14 +26,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/dash_atom_icon"
+                    android:id="@+id/akash_icon"
                     android:layout_width="@dimen/space_20"
                     android:layout_height="@dimen/space_20"
                     android:src="@drawable/akash_token_img"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toRightOf="@+id/dash_atom_icon"
+                    android:layout_toRightOf="@+id/akash_icon"
                     android:layout_marginLeft="@dimen/space_8"
                     android:text="AKT"
                     style="@style/font_ss_14_akash"/>
@@ -44,14 +44,14 @@
                     android:orientation="vertical"
                     android:gravity="right">
                     <TextView
-                        android:id="@+id/dash_akash_amount"
+                        android:id="@+id/akash_amount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="right"
                         android:text="-"
                         style="@style/font_ssm_17_white"/>
                     <TextView
-                        android:id="@+id/dash_akash_value"
+                        android:id="@+id/akash_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="right"
@@ -76,7 +76,7 @@
                     android:text="@string/str_available"
                     style="@style/font_ss_12_gray1"/>
                 <TextView
-                    android:id="@+id/dash_akash_available"
+                    android:id="@+id/akash_available"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -84,6 +84,28 @@
                     android:text="-"
                     style="@style/font_ssl_12_white"/>
             </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/akash_vesting_layer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/str_vesting_amount"
+                    style="@style/font_ss_12_gray1"/>
+                <TextView
+                    android:id="@+id/akash_vesting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:gravity="right"
+                    android:text="-"
+                    style="@style/font_ssl_12_white"/>
+            </RelativeLayout>
+
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -95,7 +117,7 @@
                     android:text="@string/str_delegated"
                     style="@style/font_ss_12_gray1"/>
                 <TextView
-                    android:id="@+id/dash_akash_delegate"
+                    android:id="@+id/akash_delegate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -114,7 +136,7 @@
                     android:text="@string/str_unbonding"
                     style="@style/font_ss_12_gray1"/>
                 <TextView
-                    android:id="@+id/dash_akash_unbonding"
+                    android:id="@+id/akash_unbonding"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -133,7 +155,7 @@
                     android:text="@string/str_reward"
                     style="@style/font_ss_12_gray1"/>
                 <TextView
-                    android:id="@+id/dash_akash_reward"
+                    android:id="@+id/akash_reward"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
