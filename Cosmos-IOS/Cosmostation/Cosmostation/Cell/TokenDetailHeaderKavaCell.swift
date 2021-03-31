@@ -8,7 +8,7 @@
 
 import UIKit
 
-class TokenDetailHeaderKavaCell: TokenDetailCell {
+class TokenDetailKavaCell: TokenDetailCell {
     
     @IBOutlet weak var cardRoot: CardView!
     @IBOutlet weak var totalAmount: UILabel!

@@ -8,7 +8,7 @@
 
 import UIKit
 
-class TokenDetailHeaderIrisCell: TokenDetailCell {
+class TokenDetailIrisCell: TokenDetailCell {
 
     @IBOutlet weak var totalAmount: UILabel!
     @IBOutlet weak var totalValue: UILabel!

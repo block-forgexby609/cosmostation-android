@@ -8,7 +8,7 @@
 
 import UIKit
 
-class TokenDetailHeaderCosmosCell: TokenDetailCell {
+class TokenDetailCosmosCell: TokenDetailCell {
     
     @IBOutlet weak var totalAmount: UILabel!
     @IBOutlet weak var totalValue: UILabel!
