@@ -29,7 +29,7 @@
                     android:id="@+id/tx_ibc_acknowledge_icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/msgicon_delegate"/>
+                    android:src="@drawable/msgicon_ibc"/>
                 <TextView
                     android:id="@+id/tx_ibc_acknowledge_title"
                     android:layout_width="wrap_content"
@@ -71,7 +71,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/str_ibc_sender"
+                    android:text="@string/str_ibc_acknowledgement"
                     style="@style/font_ss_12_gray1"/>
                 <RelativeLayout
                     android:layout_width="match_parent"
