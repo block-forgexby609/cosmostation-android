@@ -30,7 +30,8 @@ public class OsmosisJoinPoolTask extends CommonTask {
 
     private Account             mAccount;
     private BaseChain           mBaseChain;
-    private String              mPoolId, mShareAmount, mMemo;
+    private long                mPoolId;
+    private String              mShareAmount, mMemo;
     private Coin                mDeposit0Coin, mDeposit1Coin;
     private Fee                 mFees;
     private String              mChainId;
@@ -38,7 +39,7 @@ public class OsmosisJoinPoolTask extends CommonTask {
     private QueryOuterClass.QueryAccountResponse mAuthResponse;
     private DeterministicKey deterministicKey;
 
-    public OsmosisJoinPoolTask(BaseApplication app, TaskListener listener, Account account, BaseChain basechain, String poolId, Coin deposit0Coin, Coin deposit1Coin, String shareAmount, Fee fee, String memo, String chainId) {
+    public OsmosisJoinPoolTask(BaseApplication app, TaskListener listener, Account account, BaseChain basechain, long poolId, Coin deposit0Coin, Coin deposit1Coin, String shareAmount, Fee fee, String memo, String chainId) {
         super(app, listener);
         this.mAccount = account;
         this.mBaseChain = basechain;
