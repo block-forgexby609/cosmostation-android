@@ -14,6 +14,7 @@ import wannabit.io.cosmostaion.cosmos.Signer;
 import wannabit.io.cosmostaion.crypto.CryptoHelper;
 import wannabit.io.cosmostaion.dao.Account;
 import wannabit.io.cosmostaion.dao.Password;
+import wannabit.io.cosmostaion.model.type.Coin;
 import wannabit.io.cosmostaion.model.type.Fee;
 import wannabit.io.cosmostaion.network.ChannelBuilder;
 import wannabit.io.cosmostaion.task.CommonTask;
@@ -31,7 +32,8 @@ public class OsmosisSwapInTask extends CommonTask {
     private Account                 mAccount;
     private BaseChain               mBaseChain;
     private Tx.SwapAmountInRoute    mSwapInRoute;
-    private String                  mInputDenom, mInputAmount, mOutputAmount, mMemo;
+    private Coin                    mInputCoin, mOutputcoin;
+    private String                  mMemo;
     private Fee                     mFees;
     private String                  mChainId;
 
@@ -39,14 +41,13 @@ public class OsmosisSwapInTask extends CommonTask {
     private DeterministicKey deterministicKey;
 
     public OsmosisSwapInTask(BaseApplication app, TaskListener listener, Account account, BaseChain basechain, Tx.SwapAmountInRoute mSwapInRoute,
-                                   String mInputDenom, String mInputAmount, String mOutputAmount, String memo, Fee fee, String chainId) {
+                             Coin inputCoin, Coin outputCoin, String memo, Fee fee, String chainId) {
         super(app, listener);
         this.mAccount = account;
         this.mBaseChain = basechain;
         this.mSwapInRoute = mSwapInRoute;
-        this.mInputDenom = mInputDenom;
-        this.mInputAmount = mInputAmount;
-        this.mOutputAmount = mOutputAmount;
+        this.mInputCoin = inputCoin;
+        this.mOutputcoin = outputCoin;
         this.mMemo = memo;
         this.mFees = fee;
         this.mChainId = chainId;
@@ -72,7 +73,7 @@ public class OsmosisSwapInTask extends CommonTask {
 
             //broadCast
             ServiceGrpc.ServiceBlockingStub txService = ServiceGrpc.newBlockingStub(ChannelBuilder.getChain(mBaseChain));
-            ServiceOuterClass.BroadcastTxRequest broadcastTxRequest = Signer.getGrpcSwapInReq(mAuthResponse, mSwapInRoute, mInputDenom, mInputAmount, mOutputAmount, mFees, mMemo, deterministicKey, mChainId);
+            ServiceOuterClass.BroadcastTxRequest broadcastTxRequest = Signer.getGrpcSwapInReq(mAuthResponse, mSwapInRoute, mInputCoin.denom, mInputCoin.amount, mOutputcoin.amount, mFees, mMemo, deterministicKey, mChainId);
             ServiceOuterClass.BroadcastTxResponse response = txService.broadcastTx(broadcastTxRequest);
             mResult.resultData = response.getTxResponse().getTxhash();
             if (response.getTxResponse().getCode() > 0) {
