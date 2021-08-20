@@ -120,7 +120,7 @@ class StakingTokenGrpcViewController: BaseViewController, UITableViewDelegate, U
             cell?.onBindUnbondingToken(chainType!)
             return cell!
             
-        }  else {
+        } else {
             let cell = tableView.dequeueReusableCell(withIdentifier:"NewHistoryCell") as? NewHistoryCell
             return cell!
         }
