@@ -29,6 +29,7 @@ import wannabit.io.cosmostaion.dao.IbcToken;
 import wannabit.io.cosmostaion.dialog.Dialog_AccountShow;
 import wannabit.io.cosmostaion.utils.WDp;
 import wannabit.io.cosmostaion.utils.WKey;
+import wannabit.io.cosmostaion.utils.WLog;
 
 import static wannabit.io.cosmostaion.base.BaseChain.OKEX_MAIN;
 import static wannabit.io.cosmostaion.base.BaseChain.OK_TEST;
@@ -181,7 +182,7 @@ public class IBCTokenDetailActivity extends BaseActivity implements View.OnClick
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
             if(viewType == TYPE_AMOUNT) {
-                return new AmountHolder(getLayoutInflater().inflate(R.layout.item_ibc_amount_detail, viewGroup, false));
+                return new AmountHolder(getLayoutInflater().inflate(R.layout.item_amount_detail, viewGroup, false));
             } else if(viewType == TYPE_IBC_STATUS) {
                 return new IbcStatusHolder(getLayoutInflater().inflate(R.layout.item_ibc_token_status, viewGroup, false));
             }
@@ -215,14 +216,10 @@ public class IBCTokenDetailActivity extends BaseActivity implements View.OnClick
 
         private void onBindAmount(RecyclerView.ViewHolder viewHolder) {
             final AmountHolder holder = (IBCTokenAdapter.AmountHolder) viewHolder;
-            final BigDecimal availableAmount = getBaseDao().getAvailable(mMainDenom);
-            final BigDecimal delegateAmount = getBaseDao().getDelegationSum();
-            final BigDecimal unbondingAmount = getBaseDao().getUndelegationSum();
-            final BigDecimal rewardAmount = getBaseDao().getRewardSum(mMainDenom);
-            final BigDecimal totalAmount = availableAmount.add(delegateAmount).add(unbondingAmount).add(rewardAmount);
+            final BigDecimal totalAmount = getBaseDao().getAllMainAsset(mMainDenom);
 
             holder.itemTotal.setText("" + WDp.getDpAmount2(IBCTokenDetailActivity.this, totalAmount, 6, 6));
-            holder.itemAvailable.setText("" + WDp.getDpAmount2(IBCTokenDetailActivity.this, getBaseDao().getAvailable(mCoinDenom), 6, 6));
+            holder.itemAvailable.setText("" + WDp.getDpAmount2(IBCTokenDetailActivity.this, getBaseDao().getAvailable(mCoinDenom), mIbcToken.decimal, mIbcToken.decimal));
         }
 
         private void onBindIbcInfo(RecyclerView.ViewHolder viewHolder) {
