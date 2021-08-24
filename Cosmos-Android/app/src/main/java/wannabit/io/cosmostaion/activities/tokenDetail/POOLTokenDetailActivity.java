@@ -1,5 +1,6 @@
 package wannabit.io.cosmostaion.activities.tokenDetail;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.MenuItem;
@@ -18,25 +19,29 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
-import com.squareup.picasso.Picasso;
-
 import java.math.BigDecimal;
 
 import wannabit.io.cosmostaion.R;
+import wannabit.io.cosmostaion.activities.SendActivity;
 import wannabit.io.cosmostaion.base.BaseActivity;
 import wannabit.io.cosmostaion.base.BaseChain;
 import wannabit.io.cosmostaion.dialog.Dialog_AccountShow;
 import wannabit.io.cosmostaion.utils.WDp;
-import wannabit.io.cosmostaion.utils.WKey;
+import wannabit.io.cosmostaion.utils.WUtil;
+import wannabit.io.cosmostaion.widget.tokenDetail.TokenDetailSupportHolder;
 
-import static wannabit.io.cosmostaion.base.BaseChain.OKEX_MAIN;
-import static wannabit.io.cosmostaion.base.BaseChain.OK_TEST;
+import static wannabit.io.cosmostaion.base.BaseChain.OSMOSIS_MAIN;
+import static wannabit.io.cosmostaion.base.BaseConstant.CONST_PW_TX_SIMPLE_SEND;
+import static wannabit.io.cosmostaion.base.BaseConstant.TOKEN_ION;
 
 public class POOLTokenDetailActivity extends BaseActivity implements View.OnClickListener{
 
     private Toolbar             mToolbar;
     private ImageView           mToolbarSymbolImg;
     private TextView            mToolbarSymbol;
+    private TextView            mItemPerPrice;
+    private ImageView           mItemUpDownImg;
+    private TextView            mItemUpDownPrice;
 
     private CardView            mBtnAddressPopup;
     private ImageView           mKeyState;
@@ -46,21 +51,27 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
     private SwipeRefreshLayout  mSwipeRefreshLayout;
     private RecyclerView        mRecyclerView;
 
+    private RelativeLayout      mBtnIbcSend;
     private RelativeLayout      mBtnSend;
 
     private POOlTokenAdapter    mAdapter;
-    private String              shareAddress;
-    private String              mMainDenom;
-    private String              mCoinDenom;
+    private String              mPoolDenom;
+
+    private int                 mDivideDecimal = 18;
+    private int                 mDisplayDecimal = 18;
+    private BigDecimal          mTotalAmount = BigDecimal.ZERO;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_token_detail_staking);
+        setContentView(R.layout.activity_token_detail);
 
         mToolbar                = findViewById(R.id.tool_bar);
         mToolbarSymbolImg       = findViewById(R.id.toolbar_symbol_img);
         mToolbarSymbol          = findViewById(R.id.toolbar_symbol);
+        mItemPerPrice           = findViewById(R.id.per_price);
+        mItemUpDownImg          = findViewById(R.id.ic_price_updown);
+        mItemUpDownPrice        = findViewById(R.id.dash_price_updown_tx);
 
         mBtnAddressPopup        = findViewById(R.id.card_root);
         mKeyState               = findViewById(R.id.img_account);
@@ -68,6 +79,7 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
         mTotalValue             = findViewById(R.id.total_value);
         mSwipeRefreshLayout     = findViewById(R.id.layer_refresher);
         mRecyclerView           = findViewById(R.id.recycler);
+        mBtnIbcSend             = findViewById(R.id.btn_ibc_send);
         mBtnSend                = findViewById(R.id.btn_send);
 
         setSupportActionBar(mToolbar);
@@ -76,8 +88,7 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
 
         mAccount    = getBaseDao().onSelectAccount(getBaseDao().getLastUser());
         mBaseChain  = BaseChain.getChain(mAccount.baseChain);
-        mMainDenom  = WDp.mainDenom(mBaseChain);
-        mCoinDenom  = getIntent().getStringExtra("denom");
+        mPoolDenom  = getIntent().getStringExtra("denom");
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
         mRecyclerView.setHasFixedSize(true);
@@ -93,6 +104,7 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
 
         onUpdateView();
         mBtnAddressPopup.setOnClickListener(this);
+        mBtnIbcSend.setOnClickListener(this);
         mBtnSend.setOnClickListener(this);
     }
 
@@ -108,28 +120,39 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
     }
 
     private void onUpdateView() {
-        mToolbarSymbolImg.setImageDrawable(getResources().getDrawable(R.drawable.token_pool));
-        String [] split = mCoinDenom.split("/");
-        mToolbarSymbol.setText("GAMM-" + split[split.length - 1]);
-        mToolbarSymbol.setTextColor(getResources().getColor(R.color.colorWhite));
+        if (mBaseChain.equals(OSMOSIS_MAIN)) {
+            WUtil.DpOsmosisTokenImg(mToolbarSymbolImg, mPoolDenom);
+            String [] split = mPoolDenom.split("/");
+            mToolbarSymbol.setText("GAMM-" + split[split.length - 1]);
+            mToolbarSymbol.setTextColor(getResources().getColor(R.color.colorWhite));
+
+            mDivideDecimal = 18;
+            mDisplayDecimal = 18;
+            mTotalAmount = getBaseDao().getAvailable(mPoolDenom);
+            mTotalValue.setText(WDp.dpUserCurrencyValue(getBaseDao(), mPoolDenom, mTotalAmount, mDivideDecimal));
+
+            mBtnIbcSend.setVisibility(View.VISIBLE);
+        }
+
+        mItemPerPrice.setText(WDp.dpPerUserCurrencyValue(getBaseDao(), mPoolDenom));
+        mItemUpDownPrice.setText(WDp.dpValueChange(getBaseDao(), mPoolDenom));
+        final BigDecimal lastUpDown = WDp.valueChange(getBaseDao(), mPoolDenom);
+        if (lastUpDown.compareTo(BigDecimal.ZERO) > 0) {
+            mItemUpDownImg.setVisibility(View.VISIBLE);
+            mItemUpDownImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_price_up));
+        } else if (lastUpDown.compareTo(BigDecimal.ZERO) < 0) {
+            mItemUpDownImg.setVisibility(View.VISIBLE);
+            mItemUpDownImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_price_down));
+        } else {
+            mItemUpDownImg.setVisibility(View.INVISIBLE);
+        }
 
         mBtnAddressPopup.setBackgroundColor(WDp.getChainBgColor(POOLTokenDetailActivity.this, mBaseChain));
-        if (mBaseChain.equals(OKEX_MAIN) || mBaseChain.equals(OK_TEST)) {
-            try {
-                shareAddress = WKey.convertAddressOkexToEth(mAccount.address);
-                mAddress.setText(shareAddress);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        } else {
-            shareAddress = mAccount.address;
-            mAddress.setText(shareAddress);
-        }
+        mAddress.setText(mAccount.address);
         mKeyState.setColorFilter(ContextCompat.getColor(getBaseContext(), R.color.colorGray0), android.graphics.PorterDuff.Mode.SRC_IN);
         if (mAccount.hasPrivateKey) {
             mKeyState.setColorFilter(WDp.getChainColor(getBaseContext(), mBaseChain), android.graphics.PorterDuff.Mode.SRC_IN);
         }
-        mTotalValue.setText(WDp.dpAllAssetValueUserCurrency(mBaseChain, getBaseDao()));
         mSwipeRefreshLayout.setRefreshing(false);
     }
 
@@ -137,7 +160,7 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
     public void onClick(View v) {
         if (v.equals(mBtnAddressPopup)) {
             Bundle bundle = new Bundle();
-            bundle.putString("address", shareAddress);
+            bundle.putString("address", mAccount.address);
             if (TextUtils.isEmpty(mAccount.nickName)) { bundle.putString("title", getString(R.string.str_my_wallet) + mAccount.id); }
             else { bundle.putString("title", mAccount.nickName); }
             Dialog_AccountShow show = Dialog_AccountShow.newInstance(bundle);
@@ -145,30 +168,49 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
             getSupportFragmentManager().beginTransaction().add(show, "dialog").commitNowAllowingStateLoss();
 
         } else if (v.equals(mBtnSend)) {
-//            onStartSendMainDenom();
-            Toast.makeText(getBaseContext(), R.string.error_prepare, Toast.LENGTH_SHORT).show();
-            return;
+            Intent intent = new Intent(getBaseContext(), SendActivity.class);
+            BigDecimal mainAvailable = getBaseDao().getAvailable(WDp.mainDenom(mBaseChain));
+            BigDecimal feeAmount = WUtil.getEstimateGasFeeAmount(getBaseContext(), mBaseChain, CONST_PW_TX_SIMPLE_SEND, 0);
+            if (mainAvailable.compareTo(feeAmount) < 0) {
+                Toast.makeText(getBaseContext(), R.string.error_not_enough_fee, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            intent.putExtra("sendTokenDenom", mPoolDenom);
+            startActivity(intent);
         }
     }
 
     private class POOlTokenAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-        private static final int TYPE_AMOUNT                        = 0;
-        private static final int TYPE_HISTORY                       = 2;
+        private static final int TYPE_UNKNOWN               = -1;
+        private static final int TYPE_OSMOSIS               = 0;
+
+        private static final int TYPE_HISTORY               = 100;
 
         @NonNull
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int viewType) {
-            if(viewType == TYPE_AMOUNT) {
-                return new POOlTokenAdapter.AmountHolder(getLayoutInflater().inflate(R.layout.item_amount_detail, viewGroup, false));
+            if (viewType == TYPE_UNKNOWN) {
+
+            } else if (viewType == TYPE_OSMOSIS) {
+                return new TokenDetailSupportHolder(getLayoutInflater().inflate(R.layout.item_amount_detail, viewGroup, false));
             }
+
+//            } else if (viewType == TYPE_HISTORY) {
+//                return new HistoryHolder(getLayoutInflater().inflate(R.layout.item_history, viewGroup, false));
+//            }
             return null;
         }
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int position) {
-            if (getItemViewType(position) == TYPE_AMOUNT) {
-                onBindAmount(viewHolder);
+            if (getItemViewType(position) == TYPE_OSMOSIS) {
+                TokenDetailSupportHolder holder = (TokenDetailSupportHolder) viewHolder;
+                holder.onBindPoolToken(POOLTokenDetailActivity.this, mBaseChain, getBaseDao(), mPoolDenom);
             }
+//
+//            } else if (getItemViewType(position) == TYPE_HISTORY) {
+//
+//            } else if (getItemViewType(position) == TYPE_UNKNOWN) {
         }
 
         @Override
@@ -178,30 +220,11 @@ public class POOLTokenDetailActivity extends BaseActivity implements View.OnClic
 
         @Override
         public int getItemViewType(int position) {
-            if (position == 0) {
-                return TYPE_AMOUNT;
-            } else {
-                return TYPE_HISTORY;
+            if (mBaseChain.equals(OSMOSIS_MAIN)) {
+                if (position == 0) return TYPE_OSMOSIS;
+                else return TYPE_HISTORY;
             }
-        }
-
-        private void onBindAmount(RecyclerView.ViewHolder viewHolder) {
-            final POOlTokenAdapter.AmountHolder holder = (POOlTokenAdapter.AmountHolder) viewHolder;
-            final BigDecimal totalAmount = getBaseDao().getAllMainAsset(mMainDenom);
-
-            holder.itemTotal.setText("" + WDp.getDpAmount2(POOLTokenDetailActivity.this, totalAmount, 6, 6));
-            holder.itemAvailable.setText("" + WDp.getDpAmount2(POOLTokenDetailActivity.this, getBaseDao().getAvailable(mCoinDenom), 18, 18));
-        }
-
-        public class AmountHolder extends RecyclerView.ViewHolder {
-            private TextView            itemTotal;
-            private TextView            itemAvailable;
-
-            public AmountHolder(View v) {
-                super(v);
-                itemTotal               = itemView.findViewById(R.id.ibc_total_amount);
-                itemAvailable           = itemView.findViewById(R.id.ibc_available_amount);
-            }
+            return TYPE_UNKNOWN;
         }
     }
 }
