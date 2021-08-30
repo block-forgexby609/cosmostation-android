@@ -22,14 +22,14 @@ class TxIncentiveSwapCell: UITableViewCell {
         self.selectionStyle = .none
     }
 
-    func onBind(_ chaintype: ChainType, _ msg: Msg, _ tx: TxInfo) {
+    func onBind(_ chaintype: ChainType, _ msg: Msg, _ tx: TxInfo, _ position: Int) {
         txIcon.image = txIcon.image?.withRenderingMode(.alwaysTemplate)
         txIcon.tintColor = WUtils.getChainColor(chaintype)
         
         sender.text = msg.value.sender
-        multiplier.text = msg.value.denoms_to_claim?[0].denom
+        multiplier.text = msg.value.denoms_to_claim?[0].multiplier_name
         
-        let incentiveCoins = tx.simpleIncentives()
+        let incentiveCoins = tx.simpleIncentives(position)
         if let kavaToken = incentiveCoins.filter({ $0.denom == KAVA_MAIN_DENOM }).first {
             kavaAmountLabel.attributedText = WUtils.displayAmount2(kavaToken.amount, kavaAmountLabel.font!, 6, 6)
         } else {
