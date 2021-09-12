@@ -80,7 +80,7 @@
                     android:id="@+id/tx_add_liquidity_native_asset_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/str_add_liquidity_native_asset"
+                    android:text="@string/str_liquidity_native_asset"
                     style="@style/font_ss_12_gray1"/>
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -112,7 +112,7 @@
                     android:id="@+id/tx_add_liquidity_exteranl_asset_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/str_add_liquidity_external_asset"
+                    android:text="@string/str_liquidity_external_asset"
                     style="@style/font_ss_12_gray1"/>
                 <RelativeLayout
                     android:layout_width="match_parent"
