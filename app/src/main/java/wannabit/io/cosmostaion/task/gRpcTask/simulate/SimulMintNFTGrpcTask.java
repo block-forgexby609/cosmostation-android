@@ -26,7 +26,7 @@ import wannabit.io.cosmostaion.utils.WLog;
 import static wannabit.io.cosmostaion.base.BaseChain.CRYPTO_MAIN;
 import static wannabit.io.cosmostaion.base.BaseChain.IRIS_MAIN;
 import static wannabit.io.cosmostaion.base.BaseChain.getChain;
-import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GRPC_SIMULATE_IRIS_MINT_NFT;
+import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GRPC_SIMULATE_MINT_NFT;
 
 public class SimulMintNFTGrpcTask extends CommonTask {
 
@@ -58,7 +58,7 @@ public class SimulMintNFTGrpcTask extends CommonTask {
         this.mMemo = memo;
         this.mFees = fee;
         this.mChainId = chainId;
-        this.mResult.taskType = TASK_GRPC_SIMULATE_IRIS_MINT_NFT;
+        this.mResult.taskType = TASK_GRPC_SIMULATE_MINT_NFT;
     }
 
     @Override
