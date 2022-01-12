@@ -72,8 +72,12 @@ public class ProfileStep3Fragment extends BaseFragment implements View.OnClickLi
         mProfileDtag.setText(getSActivity().mDtag);
         mProfileNick.setText(getSActivity().mNickname);
         mProfileBio.setText(getSActivity().mBio);
-        mProfileUri.setText(getSActivity().mProfileImg);
-        mProfileCoverUri.setText(getSActivity().mCoverImg);
+        if (getSActivity().mProfileImg != null) {
+            mProfileUri.setText("https://ipfs.infura.io/ipfs/" + getSActivity().mProfileImg);
+        }
+        if (getSActivity().mCoverImg != null) {
+            mProfileCoverUri.setText("https://ipfs.infura.io/ipfs/" + getSActivity().mCoverImg);
+        }
         mMemo.setText(getSActivity().mTxMemo);
     }
 
