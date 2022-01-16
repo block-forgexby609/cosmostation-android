@@ -35,6 +35,7 @@ public class KavaMarketPriceGrpcTask extends CommonTask {
             QueryOuterClass.QueryPricesRequest request = QueryOuterClass.QueryPricesRequest.newBuilder().build();
             QueryOuterClass.QueryPricesResponse response = mStub.prices(request);
             mResultData.addAll(response.getPricesList());
+
             this.mResult.isSuccess = true;
             this.mResult.resultData = mResultData;
 
