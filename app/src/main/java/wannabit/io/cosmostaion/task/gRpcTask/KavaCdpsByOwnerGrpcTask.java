@@ -42,7 +42,7 @@ public class KavaCdpsByOwnerGrpcTask extends CommonTask {
             mResult.isSuccess = true;
 
         } catch (Exception e) {
-            WLog.e("KavaMyCdpsGrpcTask " + e.getMessage());
+            WLog.e("KavaCdpsByOwnerGrpcTask " + e.getMessage());
         }
         return mResult;
     }
