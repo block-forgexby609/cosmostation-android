@@ -27,7 +27,7 @@ import wannabit.io.cosmostaion.utils.WLog;
 
 import static wannabit.io.cosmostaion.base.BaseChain.getChain;
 import static wannabit.io.cosmostaion.base.BaseConstant.ERROR_CODE_INVALID_PASSWORD;
-import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GRPC_GEN_TX_KAVA_DEPOSIT_CDP;
+import static wannabit.io.cosmostaion.base.BaseConstant.TASK_GRPC_GEN_TX_KAVA_WITHDRAW_CDP;
 
 public class KavaWithdrawCdpGrpcTask extends CommonTask {
 
@@ -55,7 +55,7 @@ public class KavaWithdrawCdpGrpcTask extends CommonTask {
         this.mMemo = memo;
         this.mFees = fee;
         this.mChainId = chainId;
-        this.mResult.taskType = TASK_GRPC_GEN_TX_KAVA_DEPOSIT_CDP;
+        this.mResult.taskType = TASK_GRPC_GEN_TX_KAVA_WITHDRAW_CDP;
     }
 
     @Override
