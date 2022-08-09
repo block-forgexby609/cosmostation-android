@@ -159,7 +159,7 @@ public class AuthzDelegateStep0Fragment extends BaseFragment implements View.OnC
         return new SectionCallback() {
             @Override
             public boolean isSection(int position) {
-                return position == 0 || position == mMyValidator.size() || position == mMyValidator.size() + mOtherValidators.size();
+                return position == 0 || position == mMyValidator.size();
             }
 
             @Override

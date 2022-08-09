@@ -60,7 +60,7 @@ public class AuthzUndelegateActivity extends BaseBroadCastActivity {
         mIvStep = findViewById(R.id.send_step);
         mTvStep = findViewById(R.id.send_step_msg);
         mViewPager = findViewById(R.id.view_pager);
-        mTitle.setText(getString(R.string.str_authz_delegate_title));
+        mTitle.setText(getString(R.string.str_authz_undelegate_title));
 
         setSupportActionBar(mToolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
@@ -175,7 +175,7 @@ public class AuthzUndelegateActivity extends BaseBroadCastActivity {
         intent.putExtra(BaseConstant.CONST_PW_PURPOSE, mTxType);
         intent.putExtra("granter", mGranter);
         intent.putExtra("toAddress", mValAddress);
-        intent.putExtra("dAmount", mAmount);
+        intent.putExtra("uAmount", mAmount);
         intent.putExtra("memo", mTxMemo);
         intent.putExtra("fee", mTxFee);
         startActivity(intent);
