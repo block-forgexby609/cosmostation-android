@@ -86,7 +86,7 @@ public class AuthzDelegateActivity extends BaseBroadCastActivity {
         mGranterRewards = (ArrayList<Distribution.DelegationDelegatorReward>) getIntent().getSerializableExtra("granterRewards");
 
         mPageAdapter = new AuthzDelegatePageAdapter(getSupportFragmentManager());
-        mViewPager.setOffscreenPageLimit(3);
+        mViewPager.setOffscreenPageLimit(4);
         mViewPager.setAdapter(mPageAdapter);
 
         mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
@@ -180,7 +180,7 @@ public class AuthzDelegateActivity extends BaseBroadCastActivity {
         intent.putExtra(BaseConstant.CONST_PW_PURPOSE, mTxType);
         intent.putExtra("granter", mGranter);
         intent.putExtra("toAddress", mValAddress);
-        intent.putExtra("dAmount", mAmount);
+        intent.putExtra("Amount", mAmount);
         intent.putExtra("memo", mTxMemo);
         intent.putExtra("fee", mTxFee);
         startActivity(intent);
