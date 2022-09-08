@@ -13,10 +13,10 @@
                     <corners
                         android:radius="@dimen/space_8"/>
                     <padding
-                        android:left="@dimen/space_32"
-                        android:top="@dimen/space_32"
-                        android:right="@dimen/space_32"
-                        android:bottom="@dimen/space_32" />
+                        android:left="@dimen/space_14"
+                        android:top="@dimen/space_14"
+                        android:right="@dimen/space_14"
+                        android:bottom="@dimen/space_14" />
                 </shape>
             </item>
         </selector>
