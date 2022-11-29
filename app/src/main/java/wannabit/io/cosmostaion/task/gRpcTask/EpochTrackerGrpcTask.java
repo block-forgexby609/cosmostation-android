@@ -10,6 +10,7 @@ import stride.stakeibc.QueryGrpc;
 import stride.stakeibc.QueryOuterClass;
 import wannabit.io.cosmostaion.base.BaseApplication;
 import wannabit.io.cosmostaion.base.BaseChain;
+import wannabit.io.cosmostaion.base.chains.ChainConfig;
 import wannabit.io.cosmostaion.network.ChannelBuilder;
 import wannabit.io.cosmostaion.task.CommonTask;
 import wannabit.io.cosmostaion.task.TaskListener;
@@ -18,14 +19,14 @@ import wannabit.io.cosmostaion.utils.WLog;
 
 public class EpochTrackerGrpcTask extends CommonTask {
 
-    private BaseChain mChain;
+    private ChainConfig mChainConfig;
     private QueryGrpc.QueryBlockingStub mStub;
 
-    public EpochTrackerGrpcTask(BaseApplication app, TaskListener listener, BaseChain chain) {
+    public EpochTrackerGrpcTask(BaseApplication app, TaskListener listener, ChainConfig chainConfig) {
         super(app, listener);
-        this.mChain = chain;
+        this.mChainConfig = chainConfig;
         this.mResult.taskType = TASK_GRPC_FETCH_EPOCH_TRACKER;
-        this.mStub = newBlockingStub(ChannelBuilder.getChain(mChain)).withDeadlineAfter(TIME_OUT, TimeUnit.SECONDS);
+        this.mStub = newBlockingStub(ChannelBuilder.getChain(mChainConfig.baseChain())).withDeadlineAfter(TIME_OUT, TimeUnit.SECONDS);
     }
 
     @Override
