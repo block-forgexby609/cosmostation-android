@@ -33,6 +33,6 @@ class NeutronTest: ChainConfig() {
     override fun grpcUrl(): String { return "grpc-office-neutron.cosmostation.io" }
     override fun explorerUrl(): String { return BaseConstant.EXPLORER_TESTNET_URL + "neutron-testnet/" }
     override fun homeInfoLink(): String { return "https://neutron.org/" }
-    override fun blogInfoLink(): String { return "https://neutron.org/" }
+    override fun blogInfoLink(): String { return "https://blog.neutron.org/" }
     override fun coingeckoLink(): String { return "" }
 }
