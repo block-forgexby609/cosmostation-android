@@ -1,7 +1,7 @@
 package wannabit.io.cosmostaion.database.dao
 
 import androidx.room.*
-import wannabit.io.cosmostaion.database.entity.Wallet
+import wannabit.io.cosmostaion.database.model.Wallet
 
 @Dao
 interface WalletDao {
