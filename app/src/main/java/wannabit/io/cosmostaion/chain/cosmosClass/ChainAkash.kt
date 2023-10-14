@@ -12,7 +12,7 @@ class ChainAkash : CosmosLine() {
 
     override var chainType: ChainType? = ChainType.COSMOS_TYPE
     override var name: String = "Akash"
-    override var id: String = "akash118"
+    override var tag: String = "akash118"
     override var logo: Int = R.drawable.chain_akash
     override var swipeLogo: Int = R.drawable.chain_swipe_akash
     override var apiName: String = "akash"
