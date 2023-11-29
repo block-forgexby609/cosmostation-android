@@ -54,6 +54,17 @@ class Bep3InsertAmountFragment(
             editLayout.setHint(R.string.str_send_amount)
 
             if (fromChain is ChainBinanceBeacon) {
+                assetDecimal = 8
+                fromChain.lcdBeaconTokens.firstOrNull { it.symbol == toSendDenom }?.let { tokenInfo ->
+                    minAvailableAmount?.movePointLeft(assetDecimal)?.setScale(assetDecimal, RoundingMode.DOWN)?.let { amount ->
+                        minAvailable.text = formatAmount(amount.toPlainString(), assetDecimal)
+                    }
+
+                    availAmount?.movePointLeft(assetDecimal)?.setScale(assetDecimal, RoundingMode.DOWN)?.let { amount ->
+                        available.text = formatAmount(amount.toPlainString(), assetDecimal)
+                        availableDenom.text = tokenInfo.originalSymbol.uppercase()
+                    }
+                }
 
             } else {
                 BaseData.assets?.firstOrNull { it.denom?.lowercase() == toSendDenom }?.let { asset ->
