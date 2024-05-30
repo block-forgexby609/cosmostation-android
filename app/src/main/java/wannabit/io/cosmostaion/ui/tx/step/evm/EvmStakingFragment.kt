@@ -72,8 +72,7 @@ class EvmStakingFragment : BaseTxFragment() {
     companion object {
         @JvmStatic
         fun newInstance(
-            selectedChain: EthereumLine,
-            toValidator: StakingProto.Validator?
+            selectedChain: EthereumLine, toValidator: StakingProto.Validator?
         ): EvmStakingFragment {
             val args = Bundle().apply {
                 putParcelable("selectedChain", selectedChain)
@@ -249,7 +248,8 @@ class EvmStakingFragment : BaseTxFragment() {
         binding.apply {
             validatorView.setOnClickListener {
                 handleOneClickWithDelay(
-                    ValidatorDefaultFragment(selectedChain,
+                    ValidatorDefaultFragment(
+                        selectedChain,
                         null,
                         object : ValidatorDefaultListener {
                             override fun select(validatorAddress: String) {
@@ -263,8 +263,7 @@ class EvmStakingFragment : BaseTxFragment() {
 
             amountView.setOnClickListener {
                 handleOneClickWithDelay(
-                    InsertAmountFragment.newInstance(
-                        TxType.DELEGATE,
+                    InsertAmountFragment.newInstance(TxType.DELEGATE,
                         availableAmount.toString(),
                         toCoin?.amount,
                         selectedChain.stakeDenom?.let { denom ->
@@ -335,13 +334,14 @@ class EvmStakingFragment : BaseTxFragment() {
     private val delegateResultLauncher: ActivityResultLauncher<Intent> =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK && isAdded) {
+                binding.backdropLayout.visibility = View.VISIBLE
                 val web3j = Web3j.build(HttpService(selectedChain.getEvmRpc()))
-                txViewModel.broadcastEvmSend(web3j, evmHexValue)
+                txViewModel.broadcastEvmDelegate(web3j, evmHexValue)
             }
         }
 
     private fun setUpBroadcast() {
-        txViewModel.broadcastEvmSendTx.observe(viewLifecycleOwner) { txResponse ->
+        txViewModel.broadcastEvmDelegateTx.observe(viewLifecycleOwner) { txResponse ->
             Intent(requireContext(), TransferTxResultActivity::class.java).apply {
                 if (txResponse?.isNotEmpty() == true) {
                     putExtra("isSuccess", true)
@@ -381,6 +381,6 @@ class EvmStakingFragment : BaseTxFragment() {
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
-        txViewModel.broadcastTx.removeObservers(viewLifecycleOwner)
+        txViewModel.broadcastEvmDelegateTx.removeObservers(viewLifecycleOwner)
     }
 }
