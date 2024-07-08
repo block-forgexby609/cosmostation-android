@@ -15,7 +15,7 @@ import wannabit.io.cosmostaion.common.ByteUtils
 import wannabit.io.cosmostaion.common.CosmostationConstants
 
 @Parcelize
-class ChainOkt996Keccak : BaseChain(), Parcelable {
+open class ChainOkt996Keccak : BaseChain(), Parcelable {
 
     var oktFetcher: OktFetcher? = null
 
@@ -32,12 +32,10 @@ class ChainOkt996Keccak : BaseChain(), Parcelable {
     )
 
     override var supportCosmosLcd: Boolean = true
-    override var supportEvm: Boolean = true
     override var stakeDenom: String = "okt"
     override var accountPrefix: String = "ex"
     override var supportStaking = false
     override var lcdUrl: String = "https://exchainrpc.okex.org/okexchain/v1/"
-    override var evmRpcURL: String = "https://exchainrpc.okex.org"
 
     override fun setInfoWithPrivateKey(privateKey: ByteArray?) {
         this.privateKey = privateKey
@@ -54,7 +52,7 @@ class ChainOkt996Keccak : BaseChain(), Parcelable {
         return oktFetcher
     }
 
-    fun assetImg(originSymbol: String): String {
+    override fun assetImg(originSymbol: String): String {
         return CosmostationConstants.CHAIN_BASE_URL + "okc/asset/" + originSymbol.lowercase() + ".png"
     }
 }
