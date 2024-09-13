@@ -11,7 +11,7 @@ import wannabit.io.cosmostaion.chain.majorClass.ChainBitCoin84
 import wannabit.io.cosmostaion.common.BaseKey
 
 @Parcelize
-class ChainBitcoin84Testnet : ChainBitCoin84(), Parcelable {
+open class ChainBitcoin84Testnet : ChainBitCoin84(), Parcelable {
 
     override var pubKeyHash: Byte = 0x6F
     override var scriptHash: Byte = (-60).toByte()
@@ -33,6 +33,7 @@ class ChainBitcoin84Testnet : ChainBitCoin84(), Parcelable {
     override var coinLogo: Int = R.drawable.token_btc
 
     override var mainUrl: String = ""
+    override var rpcUrl: String = "https://rpc-office.cosmostation.io/bitcoin-testnet"
 
     override fun setInfoWithPrivateKey(privateKey: ByteArray?) {
         this.privateKey = privateKey
