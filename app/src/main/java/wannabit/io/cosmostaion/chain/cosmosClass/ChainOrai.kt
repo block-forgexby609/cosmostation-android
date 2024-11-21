@@ -13,7 +13,7 @@ import wannabit.io.cosmostaion.chain.PubKeyType
 @Parcelize
 class ChainOrai : BaseChain(), Parcelable {
 
-    override var name: String = "Orai Chain"
+    override var name: String = "OraiChain"
     override var tag: String = "orai118"
     override var logo: Int = R.drawable.chain_orai
     override var apiName: String = "orai-chain"
