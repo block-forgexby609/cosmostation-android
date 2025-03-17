@@ -107,6 +107,7 @@ class BabylonStakingFragment(
         binding.refresher.setOnRefreshListener {
             if (selectedChain.fetchState == FetchState.BUSY) {
                 binding.refresher.isRefreshing = false
+
             } else {
                 BaseData.baseAccount?.let { account ->
                     selectedChain.fetchState = FetchState.IDLE

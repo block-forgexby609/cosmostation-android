@@ -56,7 +56,7 @@ class BabylonStakingPendingViewHolder(
                 else -> "Unstaking Cancel"
             }
             epochMsg1.text = context.getString(R.string.str_epoch_type_msg1, epochType)
-            epochMsg2.text = context.getString(R.string.str_epoch_type_msg2, "#$epoch")
+            epochMsg2.text = context.getString(R.string.str_epoch_type_msg2, "#${epoch?.plus(1)}")
 
             BaseData.getAsset(chain.apiName, chain.stakeDenom)?.let { asset ->
                 val commissionRate =
