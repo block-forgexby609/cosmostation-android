@@ -314,25 +314,25 @@ class IotaStakingFragment : BaseTxFragment() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK && isAdded) {
                 binding.backdropLayout.visibility = View.VISIBLE
-//                (selectedChain as ChainSui).apply {
-//                    suiFetcher()?.let { fetcher ->
-//                        toValidator?.get("suiAddress")?.asString?.let { validator ->
-//                            txViewModel.suiStakeBroadcast(
-//                                fetcher,
-//                                mainAddress,
-//                                toStakeAmount,
-//                                validator,
-//                                iotaFeeBudget.toString(),
-//                                this
-//                            )
-//                        }
-//                    }
-//                }
+                (selectedChain as ChainIota).apply {
+                    iotaFetcher?.let { fetcher ->
+                        toValidator?.get("iotaAddress")?.asString?.let { validator ->
+                            txViewModel.iotaStakeBroadcast(
+                                fetcher,
+                                mainAddress,
+                                toStakeAmount,
+                                validator,
+                                iotaFeeBudget.toString(),
+                                this
+                            )
+                        }
+                    }
+                }
             }
         }
 
     private fun setUpBroadcast() {
-        txViewModel.suiBroadcast.observe(viewLifecycleOwner) { response ->
+        txViewModel.iotaBroadcast.observe(viewLifecycleOwner) { response ->
             if (response["result"] != null) {
                 val status =
                     response["result"].asJsonObject["effects"].asJsonObject["status"].asJsonObject["status"].asString
@@ -344,7 +344,7 @@ class IotaStakingFragment : BaseTxFragment() {
                     }
                     putExtra("txHash", response["result"].asJsonObject["digest"].asString)
                     putExtra("fromChainTag", selectedChain.tag)
-                    putExtra("transferStyle", TransferStyle.SUI_ETC_STYLE.ordinal)
+                    putExtra("transferStyle", TransferStyle.IOTA_ETC_STYLE.ordinal)
                     putExtra("suiResult", response.toString())
                     startActivity(this)
                 }
@@ -377,6 +377,6 @@ class IotaStakingFragment : BaseTxFragment() {
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
-        txViewModel.suiBroadcast.removeObservers(viewLifecycleOwner)
+        txViewModel.iotaBroadcast.removeObservers(viewLifecycleOwner)
     }
 }
