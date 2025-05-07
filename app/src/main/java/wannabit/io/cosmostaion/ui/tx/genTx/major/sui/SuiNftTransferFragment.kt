@@ -20,7 +20,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.JsonObject
 import wannabit.io.cosmostaion.R
 import wannabit.io.cosmostaion.chain.BaseChain
-import wannabit.io.cosmostaion.chain.fetcher.suiNftUrl
+import wannabit.io.cosmostaion.chain.fetcher.moveNftUrl
 import wannabit.io.cosmostaion.chain.majorClass.ChainSui
 import wannabit.io.cosmostaion.common.BaseData
 import wannabit.io.cosmostaion.common.dpToPx
@@ -104,7 +104,7 @@ class SuiNftTransferFragment(
         binding.apply {
             nftImg.clipToOutline = true
             toSendSuiNFT?.get("data")?.asJsonObject?.let { data ->
-                data.suiNftUrl()?.let { url ->
+                data.moveNftUrl()?.let { url ->
                     Glide.with(requireActivity()).load(url).diskCacheStrategy(
                         DiskCacheStrategy.ALL
                     ).placeholder(R.drawable.icon_nft_default).error(R.drawable.icon_nft_default)
