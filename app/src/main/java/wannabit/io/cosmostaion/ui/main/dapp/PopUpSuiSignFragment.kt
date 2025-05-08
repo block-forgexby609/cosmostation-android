@@ -27,7 +27,7 @@ import wannabit.io.cosmostaion.common.jsonRpcResponse
 import wannabit.io.cosmostaion.common.setImg
 import wannabit.io.cosmostaion.data.api.RetrofitInstance
 import wannabit.io.cosmostaion.data.model.req.JsonRpcRequest
-import wannabit.io.cosmostaion.data.model.req.SuiTransactionBlock
+import wannabit.io.cosmostaion.data.model.req.MoveTransactionBlock
 import wannabit.io.cosmostaion.databinding.FragmentSuiSignBinding
 import wannabit.io.cosmostaion.sign.Signer
 import wannabit.io.cosmostaion.ui.tx.genTx.BaseTxFragment
@@ -117,7 +117,7 @@ class PopUpSuiSignFragment(
                         var gasCost = BigDecimal.ZERO
 
                         val response = RetrofitInstance.moveApi.transactionBlock(
-                            SuiTransactionBlock(
+                            MoveTransactionBlock(
                                 txJsonObject["transactionBlockSerialized"].asString,
                                 mainAddress,
                                 fetcher.suiRpc()
